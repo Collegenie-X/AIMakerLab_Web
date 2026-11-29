@@ -14,3 +14,4 @@ export { ProjectsGallerySection } from './ProjectsGallerySection'
 export { BrandAboutSection } from './BrandAboutSection'
 export { FacilitySection } from './FacilitySection'
 export { HistorySection } from './HistorySection'
+export { FounderSection } from "./FounderSection"

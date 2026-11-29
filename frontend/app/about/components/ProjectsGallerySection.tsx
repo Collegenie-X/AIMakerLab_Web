@@ -1,3 +1,4 @@
+import { Highlight } from "@/app/why-project/components/Highlight"
 import { Card } from "@/components/ui/data-display/card"
 import { useAboutSectionContent } from "../hooks/useAboutContent"
 import { Star, ExternalLink } from "lucide-react"
@@ -45,7 +46,11 @@ export function ProjectsGallerySection() {
               const CardContent = (
                 <>
                   <div className={`flex aspect-video items-center justify-center bg-gradient-to-br ${theme.bgGradient} relative`}>
-                    <Icon className={`h-32 w-32 ${theme.icon}`} />
+                    {proj.image ? (
+                      <img src={proj.image} alt={proj.title} loading="lazy" className="absolute inset-0 h-full w-full object-cover object-top" />
+                    ) : (
+                      <Icon className={`h-32 w-32 ${theme.icon}`} />
+                    )}
                     {proj.url && (
                       <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
                         <ExternalLink className={`h-6 w-6 ${theme.icon}`} />
@@ -57,7 +62,7 @@ export function ProjectsGallerySection() {
                       {proj.categoryBadge}
                     </div>
                     <h3 className="mb-2 text-xl font-bold text-white">{proj.title}</h3>
-                    <p className="mb-4 text-sm text-gray-300">{proj.description}</p>
+                    <p className="mb-4 text-sm text-gray-300"><Highlight text={proj.description} /></p>
                     <div className="flex items-center gap-2 text-sm text-gray-400">
                       <Star className="h-4 w-4 fill-yellow-400 text-yellow-400" />
                       <span>{proj.student}</span>
@@ -68,7 +73,7 @@ export function ProjectsGallerySection() {
               
               if (proj.url) {
                 return (
-                  <Link key={proj.id} href={proj.url}>
+                  <Link key={proj.id} href={proj.url} target={proj.url.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer">
                     <Card
                       className={`group overflow-hidden border bg-white/5 text-gray-200 ${theme.border} shadow-lg transition-all hover:scale-105 hover:shadow-2xl cursor-pointer`}
                     >

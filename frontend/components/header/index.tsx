@@ -1,6 +1,7 @@
 "use client"
 
 import Link from "next/link"
+import { useRouter } from "next/navigation"
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -21,6 +22,7 @@ import { ArrowUp, Code, Cpu, CircuitBoard, Smartphone, Lightbulb, School, Calend
 import { Button } from "@/components/ui/buttons/button"
 
 export function Header() {
+  const router = useRouter()
   const [showTop, setShowTop] = useState(false)
   const [isLoggedIn, setIsLoggedIn] = useState(false)
 
@@ -183,6 +185,7 @@ export function Header() {
                         ? "bg-transparent text-sm font-medium text-white/90 border border-white/20 rounded-full hover:bg-white/5 hover:border-white/30 data-[state=open]:bg-white/5 data-[state=open]:border-violet-400/50 px-4 py-2 h-9"
                         : "bg-violet-500/10 text-sm font-medium text-violet-100 border border-violet-400/40 rounded-full hover:bg-violet-500/20 hover:text-violet-50 hover:border-violet-300/60 data-[state=open]:bg-violet-500/20 data-[state=open]:text-violet-50 data-[state=open]:border-violet-300/60 px-4 py-2 h-9"
                     }
+                    onClick={section.title === "About" ? () => router.push("/about") : undefined}
                   >
                     {section.title === "About"
                       ? <Info className="h-4 w-4 mr-1.5 flex-shrink-0 opacity-70" />

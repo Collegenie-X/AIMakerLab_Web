@@ -9,6 +9,9 @@ import { Footer } from "@/components/footer"
 import content from "./content.json"
 import { Highlight as H } from "./components/Highlight"
 import { CompareLists, Figure, SectionHeader, WhyProjectTabs } from "./components/blocks"
+import { StoryToc } from "./components/story"
+import { EssayFiveSvg } from "./components/essay-five"
+import { ActivityBridgeSvg } from "./components/activity-bridge"
 import {
   ActivitiesFlowSvg, CareerLadderSvg, JobCreationSvg, CompeteVsCommandSvg, ConnectionGrowthSvg, ExperienceStairsSvg, ExamShiftSvg, GlobalCurriculumHubSvg,
   IterationDepthSvg, KnowledgeToArgumentSvg, OecdCompassSvg,
@@ -21,7 +24,7 @@ export const metadata: Metadata = {
   description: "AI 시대 질문하는 능력, OECD 인재상, 글로벌 입시 변화와 세특, 공모전·캠프·봉사, AI 시대 취업까지 — 프로젝트 교육이 필요한 이유",
 }
 
-const { hero, aiEra, persistence, global, korea, activities, career, essay, process, outcomes, cta } = content
+const { hero, parts, aiEra, persistence, global, korea, activities, career, essay, process, outcomes, cta } = content
 
 const icons: Record<string, LucideIcon> = { MessageCircleQuestion, Network, Bot, Hammer }
 
@@ -62,7 +65,9 @@ export default function WhyProjectPage() {
 
         <WhyProjectTabs current="/why-project" />
 
-        {/* 01 AI era */}
+        <StoryToc parts={parts} />
+
+        {/* aiEra */}
         <section id={aiEra.id} className="scroll-mt-32 py-24">
           <div className="mx-auto max-w-6xl px-4">
             <SectionHeader {...aiEra} />
@@ -83,176 +88,8 @@ export default function WhyProjectPage() {
           </div>
         </section>
 
-        {/* 02 Persistence */}
-        <section id={persistence.id} className="scroll-mt-32 border-y border-white/5 bg-white/[0.015] py-24">
-          <div className="mx-auto max-w-6xl px-4">
-            <SectionHeader {...persistence} />
-            <Figure caption={persistence.chartTitle}><IterationDepthSvg /></Figure>
-            <CompareLists before={persistence.shallow} after={persistence.deep} accent="emerald" />
-
-            <h3 className="mb-6 text-center text-xl font-bold text-white">{persistence.trailTitle}</h3>
-            <ol className="relative mx-auto mb-16 max-w-3xl space-y-3 border-l border-violet-500/30 pl-8">
-              {persistence.trail.map((t, i) => (
-                <li key={t.n} className="relative">
-                  <span
-                    className="absolute -left-[3.15rem] top-2 flex h-9 w-9 items-center justify-center rounded-full border text-[11px] font-bold"
-                    style={{
-                      borderColor: `rgba(167,139,250,${0.3 + i * 0.12})`,
-                      background: `rgba(139,92,246,${0.08 + i * 0.1})`,
-                      color: "#ede9fe",
-                    }}
-                  >
-                    #{t.n}
-                  </span>
-                  <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-gray-950/70 px-5 py-3" style={{ marginLeft: `${i * 6}px` }}>
-                    <span className="shrink-0 rounded-md bg-violet-500/15 px-2 py-0.5 text-[11px] text-violet-300">{t.tag}</span>
-                    <span className="text-sm text-gray-200 break-keep">{t.q}</span>
-                  </div>
-                </li>
-              ))}
-            </ol>
-
-            <Figure caption={persistence.growthTitle}><ConnectionGrowthSvg /></Figure>
-            <blockquote className="mx-auto max-w-3xl text-center text-xl font-bold leading-relaxed text-gray-200 md:text-2xl break-keep">
-              “<H text={persistence.quote} />”
-            </blockquote>
-          </div>
-        </section>
-
-        {/* 03 Global */}
-        <section id={global.id} className="scroll-mt-32 py-24">
-          <div className="mx-auto max-w-6xl px-4">
-            <SectionHeader label={global.label} title={global.title} />
-            <Figure caption={global.shiftTitle}><ExamShiftSvg /></Figure>
-
-            {/* OECD — 열고 닫기 */}
-            <details className="group mb-14 overflow-hidden rounded-3xl border border-sky-500/20 bg-gradient-to-br from-sky-500/[0.07] to-violet-500/[0.05] transition open:border-sky-400/40">
-              <summary className="flex cursor-pointer list-none items-center gap-4 p-6 md:p-8 [&::-webkit-details-marker]:hidden">
-                <span className="inline-flex shrink-0 items-center rounded-full border border-sky-400/25 bg-sky-500/10 px-2.5 py-1 text-[10.5px] font-bold tracking-widest text-sky-300">OECD</span>
-                <span className="min-w-0 flex-1">
-                  <span className="block text-xl font-bold text-white md:text-2xl">{global.oecd.title}</span>
-                  <span className="mt-1 block text-sm text-gray-400 break-keep">{global.oecd.summary}</span>
-                </span>
-                <span className="hidden shrink-0 text-xs text-gray-500 md:inline group-open:hidden">펼치기</span>
-                <span className="hidden shrink-0 text-xs text-gray-500 md:group-open:inline">접기</span>
-                <ChevronDown className="h-5 w-5 shrink-0 text-gray-400 transition-transform group-open:rotate-180" />
-              </summary>
-              <div className="grid items-center gap-8 border-t border-white/5 px-6 pb-8 pt-8 md:px-12 md:pb-12 lg:grid-cols-2">
-                <div>
-                  <p className="mb-6 leading-relaxed text-gray-300 break-keep"><H text={global.oecd.desc} /></p>
-                  <div className="grid gap-3">
-                    {global.oecd.competencies.map((c, i) => (
-                      <div key={c.title} className="flex gap-4 rounded-2xl border border-white/10 bg-gray-950/60 p-4">
-                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-sky-500/20 font-bold text-sky-300">{i + 1}</div>
-                        <div>
-                          <div className="font-bold text-white">{c.title} <span className="ml-1 text-xs font-normal text-gray-500">{c.en}</span></div>
-                          <div className="mt-1 text-sm text-gray-400"><H text={c.desc} /></div>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-                <OecdCompassSvg />
-              </div>
-            </details>
-
-            <div className="overflow-x-auto">
-              <Figure caption={global.hubTitle}>
-                <div className="min-w-[640px]"><GlobalCurriculumHubSvg items={global.countries} /></div>
-              </Figure>
-            </div>
-
-            <div className="mb-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {global.countries.map((c) => (
-                <div key={c.region} className="rounded-2xl border border-white/10 bg-white/[0.02] p-6">
-                  <div className="mb-3 flex items-center gap-3">
-                    <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-sky-400/30 bg-sky-500/10 text-xs font-bold text-sky-300">{c.code}</span>
-                    <h3 className="font-bold text-white">{c.region}</h3>
-                  </div>
-                  <p className="text-sm leading-relaxed text-gray-400 break-keep"><H text={c.desc} /></p>
-                </div>
-              ))}
-            </div>
-
-            <div className="rounded-3xl border border-white/10 bg-white/[0.02] p-8 md:p-10">
-              <h3 className="mb-6 text-xl font-bold text-white break-keep">{global.ib.title}</h3>
-              <ul className="grid gap-4 md:grid-cols-3">
-                {global.ib.points.map((p) => (
-                  <li key={p} className="flex gap-3 text-sm leading-relaxed text-gray-300 break-keep">
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-violet-400" /><span><H text={p} /></span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </section>
-
-        {/* 04 Korea */}
-        <section id={korea.id} className="scroll-mt-32 border-y border-white/5 bg-white/[0.015] py-24">
-          <div className="mx-auto max-w-6xl px-4">
-            <SectionHeader {...korea} />
-            <div className="mb-16 grid items-center gap-8 lg:grid-cols-2">
-              <SetukRecordSvg />
-              <div className="grid gap-4">
-                {korea.setuk.map((s) => (
-                  <div key={s.title} className="rounded-2xl border border-fuchsia-500/25 bg-fuchsia-500/[0.05] p-6">
-                    <h3 className="mb-2 text-lg font-bold text-fuchsia-200">{s.title}</h3>
-                    <p className="text-sm leading-relaxed text-gray-300 break-keep"><H text={s.desc} /></p>
-                  </div>
-                ))}
-              </div>
-            </div>
-            <h3 className="mb-8 text-center text-xl font-bold text-white">대한민국 교육과정도 같은 방향으로</h3>
-            <div className="relative grid gap-4 md:grid-cols-4">
-              <div className="absolute left-0 right-0 top-6 hidden h-px bg-gradient-to-r from-transparent via-violet-500/40 to-transparent md:block" />
-              {korea.reforms.map((r) => (
-                <div key={r.title} className="relative">
-                  <div className="relative mx-auto mb-4 flex h-12 w-fit min-w-12 items-center justify-center rounded-full border border-violet-500/40 bg-gray-950 px-4 text-sm font-bold text-violet-300">{r.year}</div>
-                  <div className="rounded-2xl border border-white/10 bg-gray-950/60 p-5 text-center">
-                    <div className="mb-2 font-bold text-white">{r.title}</div>
-                    <p className="text-sm leading-relaxed text-gray-400 break-keep"><H text={r.desc} /></p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* 05 Activities */}
-        <section id={activities.id} className="scroll-mt-32 py-24">
-          <div className="mx-auto max-w-6xl px-4">
-            <SectionHeader {...activities} />
-            <Figure caption="흩어진 경험이 ==하나의 탐구 스토리==로 엮여 고입 · 대입으로 이어진다"><ActivitiesFlowSvg /></Figure>
-            <div className="mb-10 grid gap-4 md:grid-cols-3">
-              {activities.items.map((a) => (
-                <div key={a.title} className="rounded-2xl border bg-white/[0.02] p-6" style={{ borderColor: `${a.color}55` }}>
-                  <h3 className="mb-3 text-lg font-bold" style={{ color: a.color }}>{a.title}</h3>
-                  <p className="mb-4 text-sm leading-relaxed text-gray-300 break-keep"><H text={a.desc} /></p>
-                  <div className="flex flex-wrap gap-2">
-                    {a.examples.map((e) => (
-                      <span key={e} className="rounded-full bg-white/5 px-3 py-1 text-xs text-gray-400">{e}</span>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-            <div className="mb-6 grid gap-4 md:grid-cols-2">
-              {activities.admissions.map((a) => (
-                <div key={a.stage} className="rounded-3xl border border-fuchsia-500/30 bg-fuchsia-500/[0.05] p-7">
-                  <div className="mb-3 flex items-center gap-3">
-                    <span className="rounded-lg bg-fuchsia-500/20 px-3 py-1 text-sm font-bold text-fuchsia-200">{a.stage}</span>
-                    <h3 className="font-bold text-white">{a.title}</h3>
-                  </div>
-                  <p className="text-sm leading-relaxed text-gray-300 break-keep"><H text={a.desc} /></p>
-                </div>
-              ))}
-            </div>
-            <p className="text-center text-xs text-gray-500 break-keep">{activities.note}</p>
-          </div>
-        </section>
-
-        {/* 06 Career */}
-        <section id={career.id} className="scroll-mt-32 border-t border-white/5 bg-white/[0.015] py-24">
+        {/* career */}
+        <section id={career.id} className="scroll-mt-32 border-y border-white/5 bg-white/[0.015] py-24">
           <div className="mx-auto max-w-6xl px-4">
             <SectionHeader {...career} />
             <div className="overflow-x-auto">
@@ -324,7 +161,106 @@ export default function WhyProjectPage() {
           </div>
         </section>
 
-        {/* 07 Essay */}
+        {/* global */}
+        <section id={global.id} className="scroll-mt-32 py-24">
+          <div className="mx-auto max-w-6xl px-4">
+            <SectionHeader label={global.label} title={global.title} />
+            <Figure caption={global.shiftTitle}><ExamShiftSvg /></Figure>
+
+            {/* OECD — 열고 닫기 */}
+            <details className="group mb-14 overflow-hidden rounded-3xl border border-sky-500/20 bg-gradient-to-br from-sky-500/[0.07] to-violet-500/[0.05] transition open:border-sky-400/40">
+              <summary className="flex cursor-pointer list-none items-center gap-4 p-6 md:p-8 [&::-webkit-details-marker]:hidden">
+                <span className="inline-flex shrink-0 items-center rounded-full border border-sky-400/25 bg-sky-500/10 px-2.5 py-1 text-[10.5px] font-bold tracking-widest text-sky-300">OECD</span>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-xl font-bold text-white md:text-2xl">{global.oecd.title}</span>
+                  <span className="mt-1 block text-sm text-gray-400 break-keep">{global.oecd.summary}</span>
+                </span>
+                <span className="hidden shrink-0 text-xs text-gray-500 md:inline group-open:hidden">펼치기</span>
+                <span className="hidden shrink-0 text-xs text-gray-500 md:group-open:inline">접기</span>
+                <ChevronDown className="h-5 w-5 shrink-0 text-gray-400 transition-transform group-open:rotate-180" />
+              </summary>
+              <div className="grid items-center gap-8 border-t border-white/5 px-6 pb-8 pt-8 md:px-12 md:pb-12 lg:grid-cols-2">
+                <div>
+                  <p className="mb-6 leading-relaxed text-gray-300 break-keep"><H text={global.oecd.desc} /></p>
+                  <div className="grid gap-3">
+                    {global.oecd.competencies.map((c, i) => (
+                      <div key={c.title} className="flex gap-4 rounded-2xl border border-white/10 bg-gray-950/60 p-4">
+                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-sky-500/20 font-bold text-sky-300">{i + 1}</div>
+                        <div>
+                          <div className="font-bold text-white">{c.title} <span className="ml-1 text-xs font-normal text-gray-500">{c.en}</span></div>
+                          <div className="mt-1 text-sm text-gray-400"><H text={c.desc} /></div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+                <OecdCompassSvg />
+              </div>
+            </details>
+
+            <div className="overflow-x-auto">
+              <Figure caption={global.hubTitle}>
+                <div className="min-w-[640px]"><GlobalCurriculumHubSvg items={global.countries} /></div>
+              </Figure>
+            </div>
+
+            <div className="mb-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {global.countries.map((c) => (
+                <div key={c.region} className="rounded-2xl border border-white/10 bg-white/[0.02] p-6">
+                  <div className="mb-3 flex items-center gap-3">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-sky-400/30 bg-sky-500/10 text-xs font-bold text-sky-300">{c.code}</span>
+                    <h3 className="font-bold text-white">{c.region}</h3>
+                  </div>
+                  <p className="text-sm leading-relaxed text-gray-400 break-keep"><H text={c.desc} /></p>
+                </div>
+              ))}
+            </div>
+
+            <div className="rounded-3xl border border-white/10 bg-white/[0.02] p-8 md:p-10">
+              <h3 className="mb-6 text-xl font-bold text-white break-keep">{global.ib.title}</h3>
+              <ul className="grid gap-4 md:grid-cols-3">
+                {global.ib.points.map((p) => (
+                  <li key={p} className="flex gap-3 text-sm leading-relaxed text-gray-300 break-keep">
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-violet-400" /><span><H text={p} /></span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        {/* korea */}
+        <section id={korea.id} className="scroll-mt-32 border-y border-white/5 bg-white/[0.015] py-24">
+          <div className="mx-auto max-w-6xl px-4">
+            <SectionHeader {...korea} />
+            <div className="mb-16 grid items-center gap-8 lg:grid-cols-2">
+              <SetukRecordSvg />
+              <div className="grid gap-4">
+                {korea.setuk.map((s) => (
+                  <div key={s.title} className="rounded-2xl border border-fuchsia-500/25 bg-fuchsia-500/[0.05] p-6">
+                    <h3 className="mb-2 text-lg font-bold text-fuchsia-200">{s.title}</h3>
+                    <p className="text-sm leading-relaxed text-gray-300 break-keep"><H text={s.desc} /></p>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <h3 className="mb-8 text-center text-xl font-bold text-white">대한민국 교육과정도 같은 방향으로</h3>
+            <div className="relative grid gap-4 md:grid-cols-4">
+              <div className="absolute left-0 right-0 top-6 hidden h-px bg-gradient-to-r from-transparent via-violet-500/40 to-transparent md:block" />
+              {korea.reforms.map((r) => (
+                <div key={r.title} className="relative">
+                  <div className="relative mx-auto mb-4 flex h-12 w-fit min-w-12 items-center justify-center rounded-full border border-violet-500/40 bg-gray-950 px-4 text-sm font-bold text-violet-300">{r.year}</div>
+                  <div className="rounded-2xl border border-white/10 bg-gray-950/60 p-5 text-center">
+                    <div className="mb-2 font-bold text-white">{r.title}</div>
+                    <p className="text-sm leading-relaxed text-gray-400 break-keep"><H text={r.desc} /></p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* essay */}
         <section id={essay.id} className="scroll-mt-32 py-24">
           <div className="mx-auto max-w-6xl px-4">
             <SectionHeader {...essay} />
@@ -342,6 +278,7 @@ export default function WhyProjectPage() {
             <div className="rounded-3xl border border-violet-500/30 bg-gradient-to-br from-violet-500/[0.08] to-transparent p-8 md:p-12">
               <h3 className="mb-4 text-center text-2xl font-bold text-white md:text-3xl break-keep">{essay.whyFiveTitle}</h3>
               <p className="mx-auto mb-10 max-w-3xl text-center leading-relaxed text-gray-300 break-keep"><H text={essay.whyFiveDesc} /></p>
+              <div className="mb-10 overflow-x-auto"><div className="mx-auto min-w-[640px] max-w-4xl"><EssayFiveSvg items={essay.mapping} /></div></div>
               <div className="grid gap-3 md:grid-cols-5">
                 {essay.mapping.map((m, i) => (
                   <div key={m.essay} className="relative rounded-2xl border bg-gray-950/70 p-5 text-center" style={{ borderColor: `${m.color}66` }}>
@@ -359,7 +296,97 @@ export default function WhyProjectPage() {
           </div>
         </section>
 
-        {/* 08 Process */}
+        {/* activities */}
+        <section id={activities.id} className="scroll-mt-32 border-y border-white/5 bg-white/[0.015] py-24">
+          <div className="mx-auto max-w-6xl px-4">
+            <SectionHeader {...activities} />
+            <Figure caption="흩어진 경험이 ==하나의 탐구 스토리==로 엮여 고입 · 대입으로 이어진다"><ActivitiesFlowSvg /></Figure>
+            <div className="mb-10 grid gap-4 md:grid-cols-3">
+              {activities.items.map((a) => (
+                <div key={a.title} className="rounded-2xl border bg-white/[0.02] p-6" style={{ borderColor: `${a.color}55` }}>
+                  <h3 className="mb-3 text-lg font-bold" style={{ color: a.color }}>{a.title}</h3>
+                  <p className="mb-4 text-sm leading-relaxed text-gray-300 break-keep"><H text={a.desc} /></p>
+                  <div className="flex flex-wrap gap-2">
+                    {a.examples.map((e) => (
+                      <span key={e} className="rounded-full bg-white/5 px-3 py-1 text-xs text-gray-400">{e}</span>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+            <div className="overflow-x-auto">
+              <Figure caption="흩어진 활동이 ==질문 · 탐구 · 결과물==로 번역될 때, 비로소 입시에서 보입니다">
+                <div className="min-w-[680px]"><ActivityBridgeSvg items={activities.items} /></div>
+              </Figure>
+            </div>
+            <div className="mb-6 grid gap-4 md:grid-cols-2">
+              {activities.admissions.map((a) => (
+                <div key={a.stage} className="rounded-3xl border border-fuchsia-500/30 bg-fuchsia-500/[0.05] p-7">
+                  <div className="mb-3 flex items-center gap-3">
+                    <span className="rounded-lg bg-fuchsia-500/20 px-3 py-1 text-sm font-bold text-fuchsia-200">{a.stage}</span>
+                    <h3 className="font-bold text-white">{a.title}</h3>
+                  </div>
+                  <p className="text-sm leading-relaxed text-gray-300 break-keep"><H text={a.desc} /></p>
+                </div>
+              ))}
+            </div>
+            <p className="text-center text-xs text-gray-500 break-keep">{activities.note}</p>
+
+            <div className="mt-14 grid gap-4 md:grid-cols-2">
+              {[
+                { href: "/why-project/meister", tag: "또 하나의 길", title: "마이스터고 · 특성화고", desc: "기술과 작품으로 먼저 출발하는 길 — ==중학교 방학 로드맵==과 ==중3 가을의 큰 선택==까지", color: "#38bdf8" },
+                { href: "/why-project/ib", tag: "세계의 기준", title: "IB 학교", desc: "에세이 · 탐구 보고서 · 구술로 평가하는 ==국제 바칼로레아==와 한국 공교육 IB", color: "#f472b6" },
+              ].map((c) => (
+                <Link key={c.href} href={c.href} className="group flex items-center gap-5 rounded-3xl border bg-white/[0.02] p-7 transition hover:-translate-y-1 hover:bg-white/[0.04]" style={{ borderColor: `${c.color}55` }}>
+                  <div className="min-w-0 flex-1">
+                    <span className="mb-2 inline-block rounded-full px-3 py-0.5 text-[11px] font-bold" style={{ color: c.color, background: `${c.color}1a` }}>{c.tag}</span>
+                    <h3 className="mb-2 text-xl font-bold text-white">{c.title}</h3>
+                    <p className="text-sm leading-relaxed text-gray-400 break-keep"><H text={c.desc} /></p>
+                  </div>
+                  <ArrowRight className="h-6 w-6 shrink-0 transition group-hover:translate-x-1" style={{ color: c.color }} />
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* persistence */}
+        <section id={persistence.id} className="scroll-mt-32 py-24">
+          <div className="mx-auto max-w-6xl px-4">
+            <SectionHeader {...persistence} />
+            <Figure caption={persistence.chartTitle}><IterationDepthSvg /></Figure>
+            <CompareLists before={persistence.shallow} after={persistence.deep} accent="emerald" />
+
+            <h3 className="mb-6 text-center text-xl font-bold text-white">{persistence.trailTitle}</h3>
+            <ol className="relative mx-auto mb-16 max-w-3xl space-y-3 border-l border-violet-500/30 pl-8">
+              {persistence.trail.map((t, i) => (
+                <li key={t.n} className="relative">
+                  <span
+                    className="absolute -left-[3.15rem] top-2 flex h-9 w-9 items-center justify-center rounded-full border text-[11px] font-bold"
+                    style={{
+                      borderColor: `rgba(167,139,250,${0.3 + i * 0.12})`,
+                      background: `rgba(139,92,246,${0.08 + i * 0.1})`,
+                      color: "#ede9fe",
+                    }}
+                  >
+                    #{t.n}
+                  </span>
+                  <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-gray-950/70 px-5 py-3" style={{ marginLeft: `${i * 6}px` }}>
+                    <span className="shrink-0 rounded-md bg-violet-500/15 px-2 py-0.5 text-[11px] text-violet-300">{t.tag}</span>
+                    <span className="text-sm text-gray-200 break-keep">{t.q}</span>
+                  </div>
+                </li>
+              ))}
+            </ol>
+
+            <Figure caption={persistence.growthTitle}><ConnectionGrowthSvg /></Figure>
+            <blockquote className="mx-auto max-w-3xl text-center text-xl font-bold leading-relaxed text-gray-200 md:text-2xl break-keep">
+              “<H text={persistence.quote} />”
+            </blockquote>
+          </div>
+        </section>
+
+        {/* process */}
         <section id={process.id} className="scroll-mt-32 border-y border-white/5 bg-white/[0.015] py-24">
           <div className="mx-auto max-w-6xl px-4">
             <SectionHeader {...process} />
@@ -378,7 +405,7 @@ export default function WhyProjectPage() {
           </div>
         </section>
 
-        {/* 09 Outcomes */}
+        {/* outcomes */}
         <section id={outcomes.id} className="scroll-mt-32 py-24">
           <div className="mx-auto max-w-6xl px-4">
             <SectionHeader {...outcomes} />

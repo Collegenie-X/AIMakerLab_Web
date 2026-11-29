@@ -1,3 +1,4 @@
+import { Highlight } from "@/app/why-project/components/Highlight"
 import { useAboutSectionContent } from "../hooks/useAboutContent"
 import { themeText, themeColors } from "@/theme"
 import { aboutColors, sectionBackgrounds } from "../config"
@@ -32,7 +33,7 @@ export function BrandAboutSection() {
           </h2>
           <div className={`space-y-4 ${themeText.body} leading-relaxed ${aboutColors.body}`}>
             {content.paragraphs.map((p, idx) => (
-              <p key={idx}>{p}</p>
+              <p key={idx}><Highlight text={p} /></p>
             ))}
           </div>
         </div>

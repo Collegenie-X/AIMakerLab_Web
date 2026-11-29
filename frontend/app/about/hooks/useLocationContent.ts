@@ -13,6 +13,7 @@ export type ContactInfo = {
   value: string
   subtitle: string
   color: 'blue' | 'green' | 'purple'
+  href?: string
 }
 
 export type MapInfo = {
@@ -45,6 +46,7 @@ export type VisitGuideInfo = {
 
 export type LocationContent = {
   hero: {
+    eyebrow?: string
     title: string
     description: string
   }

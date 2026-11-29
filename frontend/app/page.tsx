@@ -8,12 +8,13 @@ import { ImpactStatsSection } from "./home/sections/ImpactStatsSection";
 import { PhilosophySection } from "./home/sections/PhilosophySection";
 import { LearningPathSection } from "./home/sections/LearningPathSection";
 import { ComparisonSection } from "./home/sections/ComparisonSection";
-import { PhysicalAiSection } from "./home/sections/PhysicalAiSection";
+import { AxesFlowSection } from "./home/sections/AxesFlowSection";
+import { AxesCompareSection } from "./home/sections/AxesCompareSection";
+import { ProjectFieldsSection } from "./home/sections/ProjectFieldsSection";
 import { FeaturesSection } from "./home/sections/FeaturesSection";
 import { DevProcessSection } from "./home/sections/DevProcessSection";
 import { CurriculumSection } from "./home/sections/CurriculumSection";
 import { OutsourcingSection } from "./home/sections/OutsourcingSection";
-import { RecommendedKitsSection } from "./home/sections/RecommendedKitsSection";
 import { CtaSection } from "./home/sections/CtaSection";
 
 export default function HomePage() {
@@ -47,17 +48,18 @@ export default function HomePage() {
     <div className="flex min-h-screen flex-col bg-gray-950">
       <Header />
 
-      <HeroSection />
+      <HeroSection text={content.heroMain} />
+      <AxesFlowSection text={content.axesFlow} axes={content.axes.items} projects={content.projects.items} />
       <ImpactStatsSection />
-      <PhysicalAiSection />
+      <AxesCompareSection text={content.axes} />
+      <ProjectFieldsSection text={content.projects} axes={content.axes.items} />
+      <ComparisonSection />
       <PhilosophySection />
       <LearningPathSection />
       <FeaturesSection text={content.features} />
       <DevProcessSection />
-      <ComparisonSection />
       <CurriculumSection text={content.curriculum} />
       <OutsourcingSection />
-      <RecommendedKitsSection />
       <CtaSection />
 
       <Footer />

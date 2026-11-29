@@ -21,6 +21,7 @@ const menuItems: MenuItem[] = [
     items: [
       { label: "왜 프로젝트인가", href: "/why-project" },
       { label: "IB 학교", href: "/why-project/ib" },
+      { label: "마이스터고·특성화고", href: "/why-project/meister" },
       { label: "미네르바 스쿨", href: "/why-project/minerva" },
       { label: "바이브 코딩", href: "/why-project/vibe-coding" },
       { label: "AI 오케스트라", href: "/why-project/ai-orchestra" },

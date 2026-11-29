@@ -1,7 +1,11 @@
+"use client";
 import { WebAppMockSvg } from "../../why-project/vibe-coding/mockups";
 import Link from "next/link";
-import Image from "next/image";
+import { Hl, stripHl } from "@/lib/highlight";
+import { useAboutSectionContent, type ProjectsSectionContent } from "@/app/about/hooks/useAboutContent";
 import { Github, Cloud, Server, GitBranch, ArrowRight, ArrowUpRight, Rocket } from "lucide-react";
+
+type ProjectTheme = ProjectsSectionContent["items"][number]["theme"];
 
 const stack = [
   {
@@ -34,38 +38,20 @@ const stack = [
   },
 ];
 
-const projects = [
-  {
-    image: "/images/projects/lingopang.png",
-    title: "Lingopang",
-    description: "AI 기반 외국어 회화 학습 서비스",
-    href: "https://www.lingopang.com/",
-    gradient: "from-sky-500 to-blue-600",
-  },
-  {
-    image: "/images/projects/ai-careerpath.png",
-    title: "AI CareerPath",
-    description: "AI가 분석하는 맞춤형 진로 설계 플랫폼",
-    href: "https://www.aicareerpath.co.kr/",
-    gradient: "from-violet-500 to-purple-600",
-  },
-  {
-    image: "/images/projects/stock-simulation.png",
-    title: "파도를 타라",
-    description: "실전처럼 배우는 주식 투자 모의 훈련 서비스",
-    href: "https://stock-simulation-delta.vercel.app/",
-    gradient: "from-emerald-500 to-green-600",
-  },
-  {
-    image: "/images/projects/ai-rnd-simulator.png",
-    title: "AI R&D Simulator",
-    description: "연구·개발 아이디어를 검증하는 AI 시뮬레이션 도구",
-    href: "https://ai-research-simulator-development.vercel.app/",
-    gradient: "from-amber-500 to-orange-600",
-  },
-];
+/** About 페이지와 같은 테마 키 → 홈 카드 색상 */
+const THEME_ACCENT: Record<ProjectTheme, string> = {
+  orange: "#F59E0B",
+  blue: "#38BDF8",
+  green: "#34D399",
+  pink: "#F472B6",
+  purple: "#A78BFA",
+  yellow: "#FACC15",
+};
 
 export function OutsourcingSection() {
+  // 프로젝트 목록은 About 페이지(public/about/about-content.json → projects)와 같은 데이터를 씁니다
+  const { content: projects } = useAboutSectionContent("projects");
+
   return (
     <section id="outsourcing" className="relative overflow-hidden bg-gray-950 py-24 text-white">
       <div className="ai-glow pointer-events-none absolute -left-32 top-10 h-96 w-96 rounded-full bg-indigo-500/20 blur-3xl" />
@@ -110,53 +96,73 @@ export function OutsourcingSection() {
           ))}
         </div>
 
-        {/* Project showcase */}
-        <div className="mb-6 flex items-center gap-4">
-          <div className="h-px flex-1 bg-gradient-to-r from-transparent to-white/15" />
-          <span className="whitespace-nowrap text-sm font-medium uppercase tracking-[0.2em] text-white/45">
-            주요 개발 프로젝트
-          </span>
-          <div className="h-px flex-1 bg-gradient-to-l from-transparent to-white/15" />
-        </div>
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-          {projects.map((project) => {
-            const CardBody = (
-              <div className="group relative h-full overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] transition-all duration-300 hover:-translate-y-1 hover:border-white/25 hover:shadow-2xl hover:shadow-black/50">
-                <div className={`relative aspect-[16/10] overflow-hidden bg-gradient-to-br ${project.gradient}`}>
-                  {project.image ? (
-                    <Image
-                      src={project.image}
-                      alt={project.title}
-                      fill
-                      className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.06]"
-                      sizes="(max-width: 768px) 100vw, 25vw"
-                    />
-                  ) : (
-                    <div className="flex h-full items-center justify-center text-5xl">🧭</div>
-                  )}
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-gray-950/85 via-gray-950/10 to-transparent" />
-                </div>
-                <div className="flex items-start justify-between gap-3 p-4">
-                  <div className="min-w-0">
-                    <h3 className="mb-1 font-semibold text-white">{project.title}</h3>
-                    <p className="break-keep text-sm leading-relaxed text-white/55">{project.description}</p>
+        {/* Project showcase — About 「대표가 직접 만든 서비스」와 동일 데이터 */}
+        {projects && (
+          <>
+            <div className="mb-3 flex items-center gap-4">
+              <div className="h-px flex-1 bg-gradient-to-r from-transparent to-white/15" />
+              <h3 className="whitespace-nowrap text-lg font-bold text-white md:text-xl">{projects.heading}</h3>
+              <div className="h-px flex-1 bg-gradient-to-l from-transparent to-white/15" />
+            </div>
+            <p className="mx-auto mb-8 max-w-2xl break-keep text-center text-sm text-white/50">
+              <Hl text={projects.subtitle} />
+            </p>
+            <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+              {projects.items.map((p) => {
+                const accent = THEME_ACCENT[p.theme] ?? "#A78BFA";
+                const body = (
+                  <div
+                    className="group relative flex h-full flex-col overflow-hidden rounded-2xl border bg-white/[0.04] transition-all duration-300 hover:-translate-y-1 hover:bg-white/[0.06] hover:shadow-2xl hover:shadow-black/50"
+                    style={{ borderColor: `${accent}35` }}
+                  >
+                    <div className="relative aspect-[16/10] overflow-hidden" style={{ background: `linear-gradient(135deg, ${accent}55, #0b1020)` }}>
+                      {p.image && (
+                        <img
+                          src={p.image}
+                          alt={stripHl(p.title)}
+                          loading="lazy"
+                          className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.05]"
+                        />
+                      )}
+                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-gray-950/80 via-transparent to-transparent" />
+                      <span
+                        className="absolute left-3 top-3 rounded-full px-2.5 py-1 text-xs font-semibold backdrop-blur-md"
+                        style={{ background: `${accent}30`, color: accent, border: `1px solid ${accent}60` }}
+                      >
+                        {p.categoryBadge}
+                      </span>
+                    </div>
+                    <div className="flex flex-1 flex-col p-5">
+                      <div className="mb-2 flex items-start justify-between gap-3">
+                        <h4 className="text-lg font-bold text-white">{p.title}</h4>
+                        {p.url && (
+                          <ArrowUpRight className="mt-1 h-4 w-4 shrink-0 text-white/25 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white/80" />
+                        )}
+                      </div>
+                      <p className="mb-4 break-keep text-sm leading-relaxed text-white/60">
+                        <Hl text={p.description} />
+                      </p>
+                      <div className="mt-auto flex items-center gap-1.5 text-xs font-medium" style={{ color: accent }}>
+                        <span className="h-1.5 w-1.5 rounded-full" style={{ background: accent }} />
+                        {p.student}
+                      </div>
+                    </div>
                   </div>
-                  {project.href && (
-                    <ArrowUpRight className="mt-0.5 h-4 w-4 shrink-0 text-white/25 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white/80" />
-                  )}
-                </div>
-              </div>
-            );
+                );
 
-            return project.href ? (
-              <a key={project.title} href={project.href} target="_blank" rel="noopener noreferrer" className="block h-full">
-                {CardBody}
-              </a>
-            ) : (
-              <div key={project.title} className="h-full">{CardBody}</div>
-            );
-          })}
-        </div>
+                return p.url ? (
+                  <a key={p.id} href={p.url} target="_blank" rel="noopener noreferrer" className="block h-full">
+                    {body}
+                  </a>
+                ) : (
+                  <div key={p.id} className="h-full">
+                    {body}
+                  </div>
+                );
+              })}
+            </div>
+          </>
+        )}
 
         <div className="mt-12 text-center">
           <Link

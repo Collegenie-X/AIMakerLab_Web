@@ -136,6 +136,12 @@ export const headerNavSections: HeaderNavSection[] = [
         description: "탐구·논술형 국제 바칼로레아"
       },
       {
+        label: "마이스터고·특성화고",
+        href: "/why-project/meister",
+        icon: "Briefcase",
+        description: "기술로 먼저 출발하는 길"
+      },
+      {
         label: "미네르바 스쿨",
         href: "/why-project/minerva",
         icon: "GraduationCap",

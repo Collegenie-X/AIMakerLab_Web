@@ -2,6 +2,199 @@
   "meta": {
     "siteName": "AI Maker Lab"
   },
+  "heroMain": {
+    "badge": "PROJECT AI COORDINATOR · 상용화 프로젝트",
+    "titleTop": "교육용 작품이 아니라,",
+    "titleBottom": "진짜 쓰이는 서비스와 제품을 만듭니다",
+    "subtitle": "프로젝트 AI 코디네이터가 기획부터 출시까지 함께합니다. 바이브 코딩으로 ==실제 사용자가 쓰는 서비스==를, 피지컬 AI로 ==현장에서 쓰는 제품==을 만듭니다. 원하는 트랙 하나로 시작해도 됩니다.",
+    "contrast": {
+      "before": {
+        "label": "교육용 작품",
+        "items": [
+          "학기 끝나면 분해되는 작품",
+          "내 컴퓨터 속 파일",
+          "발표하고 끝"
+        ]
+      },
+      "after": {
+        "label": "상용 서비스 · 제품",
+        "items": [
+          "==접속 가능한 URL==로 정식 출시",
+          "==실제 사용자==와 피드백",
+          "현장에서 ==매일 쓰는 장치=="
+        ]
+      }
+    },
+    "primaryCta": {
+      "label": "커리큘럼 보기",
+      "href": "/curriculum/vive-coding"
+    },
+    "secondaryCta": {
+      "label": "수업 문의하기",
+      "href": "/inquiry/online"
+    }
+  },
+  "axesFlow": {
+    "badge": "3 AXES · 어떻게 만드나요",
+    "heading": "==3개의 축==으로 4대 프로젝트를 만듭니다",
+    "subheading": "ESP32 · 라즈베리파이 · AI 바이브 코딩. 프로젝트에 ==필요한 축만 골라==, 가장 인기 있는 분야에서 상용 수준까지 완성합니다."
+  },
+  "axes": {
+    "badge": "3 AXES · 한눈에 비교",
+    "heading": "세 가지 축, ==무엇이 다른가요?==",
+    "subheading": "각 축의 역할과 난이도를 나란히 비교했습니다. 프로젝트마다 ==필요한 축을 조합==해서 씁니다.",
+    "items": [
+      {
+        "kind": "esp32",
+        "name": "ESP32",
+        "eyebrow": "SENSE · CONNECT",
+        "href": "/curriculum/arduino"
+      },
+      {
+        "kind": "pi",
+        "name": "라즈베리파이",
+        "eyebrow": "SEE · THINK",
+        "href": "/curriculum/raspberry-pi"
+      },
+      {
+        "kind": "vibe",
+        "name": "AI 바이브 코딩",
+        "eyebrow": "SPEAK · BUILD",
+        "href": "/curriculum/vive-coding"
+      }
+    ],
+    "rows": [
+      {
+        "label": "한 줄 정의",
+        "type": "text",
+        "values": [
+          "==감각과 연결==을 맡는 IoT 보드",
+          "==카메라·AI 모델==을 돌리는 작은 컴퓨터",
+          "==말로 설계==하면 AI가 코드를 완성"
+        ]
+      },
+      {
+        "label": "하드웨어 비중",
+        "type": "meter",
+        "values": [
+          5,
+          4,
+          1
+        ]
+      },
+      {
+        "label": "AI 활용도",
+        "type": "meter",
+        "values": [
+          3,
+          5,
+          5
+        ]
+      },
+      {
+        "label": "시작 난이도",
+        "type": "meter",
+        "values": [
+          2,
+          4,
+          1
+        ]
+      },
+      {
+        "label": "핵심 기술",
+        "type": "text",
+        "values": [
+          "Wi-Fi·블루투스, 센서, 서보 모터",
+          "리눅스, 파이썬, 카메라 비전",
+          "AI 프롬프팅, 웹·앱, 배포"
+        ]
+      },
+      {
+        "label": "주로 쓰는 프로젝트",
+        "type": "text",
+        "values": [
+          "로봇팔 · AI 비전 IoT",
+          "자율주행차 · AI 비전 IoT",
+          "==모든 프로젝트== + 상용화 서비스"
+        ]
+      },
+      {
+        "label": "추천 시작 학년",
+        "type": "text",
+        "values": [
+          "초등 고학년부터",
+          "중학생부터",
+          "초등학생부터"
+        ]
+      }
+    ],
+    "footnote": "※ 막대 5칸 기준 상대 비교입니다. 시작 난이도는 칸이 적을수록 쉽습니다."
+  },
+  "projects": {
+    "badge": "4 PROJECT FIELDS · 가장 인기 있는 분야",
+    "heading": "3축이 만나 ==4대 프로젝트==가 됩니다",
+    "subheading": "가장 인기 있는 분야에서 연구하며, 접속 가능한 서비스와 ==실제로 움직이는 결과물==을 남깁니다.",
+    "items": [
+      {
+        "kind": "service",
+        "title": "바이브 코딩 상용화",
+        "desc": "아이디어를 ==실제 서비스로 출시==하고 사용자를 받아 운영합니다",
+        "axes": [
+          "vibe"
+        ],
+        "outputs": [
+          "웹·앱 서비스",
+          "결제·로그인",
+          "배포 URL"
+        ]
+      },
+      {
+        "kind": "arm",
+        "title": "로봇팔",
+        "desc": "AI가 판단하고 ==서보 모터로 집고 옮기는== 로봇팔을 만듭니다",
+        "axes": [
+          "esp32",
+          "pi",
+          "vibe"
+        ],
+        "outputs": [
+          "관절 제어",
+          "물체 분류",
+          "원격 조종 앱"
+        ]
+      },
+      {
+        "kind": "car",
+        "title": "자율주행차",
+        "desc": "카메라 영상을 AI가 읽고 ==스스로 차선을 따라== 주행합니다",
+        "axes": [
+          "esp32",
+          "pi",
+          "vibe"
+        ],
+        "outputs": [
+          "차선 인식",
+          "장애물 회피",
+          "주행 대시보드"
+        ]
+      },
+      {
+        "kind": "vision",
+        "title": "AI 비전 IoT",
+        "desc": "얼굴·사물을 인식해 ==앱으로 바로 알리는== 스마트 장치입니다",
+        "axes": [
+          "esp32",
+          "pi",
+          "vibe"
+        ],
+        "outputs": [
+          "객체 인식",
+          "실시간 알림",
+          "데이터 기록"
+        ]
+      }
+    ]
+  },
   "hero": {
     "slides": [
       {
@@ -41,27 +234,27 @@
   },
   "features": {
     "heading": "왜 바이브 코딩인가요?",
-    "subheading": "AI 시대, 코딩을 잘하는 사람이 아니라 전공 지식 + AI를 쓸 줄 아는 사람이 이깁니다",
+    "subheading": "AI 시대, 코딩을 잘하는 사람이 아니라 ==전공 지식 + AI를 쓸 줄 아는 사람==이 이깁니다",
     "items": [
       {
         "icon": "Sparkles",
         "title": "말하면서 만드는 바이브 코딩",
-        "desc": "문법 암기 대신, AI에게 설명하고 다듬으며 완성하는 개발 방식"
+        "desc": "문법 암기 대신, ==AI에게 설명하고 다듬으며== 완성하는 개발 방식"
       },
       {
         "icon": "Code",
         "title": "실전 프로젝트 기반 학습",
-        "desc": "기획 → 프롬프트 설계 → 개발 → 배포까지, 진짜 서비스를 만듭니다"
+        "desc": "기획 → 프롬프트 설계 → 개발 → ==배포까지==, 진짜 서비스를 만듭니다"
       },
       {
         "icon": "Cpu",
         "title": "모든 수업에 AI 오케스트레이션",
-        "desc": "아두이노·ESP32·라즈베리파이 피지컬 AI까지, AI와 함께 만드는 방식으로 전환"
+        "desc": "ESP32·라즈베리파이 피지컬 AI까지, ==AI와 함께 만드는 방식==으로 전환"
       },
       {
         "icon": "Lightbulb",
         "title": "기획력 + 문제 정의력",
-        "desc": "코딩은 AI가 합니다. 사람은 '뭘 만들지'를 정하는 힘을 키웁니다"
+        "desc": "코딩은 AI가 합니다. 사람은 ==뭘 만들지를 정하는 힘==을 키웁니다"
       },
       {
         "icon": "Users",
@@ -77,15 +270,15 @@
   },
   "curriculum": {
     "sectionBadge": "AI 바이브 코딩 교육",
-    "heading": "모든 수업에 바이브 코딩을 적용합니다",
-    "subheading": "웹 서비스부터 아두이노·라즈베리파이 피지컬 AI까지, AI와 대화하며 만드는 방식으로",
+    "heading": "모든 수업에 ==바이브 코딩==을 적용합니다",
+    "subheading": "웹 서비스부터 ESP32·라즈베리파이 피지컬 AI까지, AI와 대화하며 만드는 방식으로",
     "items": [
       {
         "href": "/curriculum/vive-coding",
         "img": "/home/images/mobile-app-interface.png",
         "levelBadge": "바이브 코딩",
         "title": "바이브 코딩 웹 서비스",
-        "desc": "AI와 대화하며 나만의 웹 서비스를 기획부터 배포까지",
+        "desc": "AI와 대화하며 나만의 웹 서비스를 ==기획부터 배포까지==",
         "duration": "12주 과정",
         "size": "6-8명"
       },
@@ -93,8 +286,8 @@
         "href": "/curriculum/arduino",
         "img": "/home/images/arduino-electronics-circuit.jpg",
         "levelBadge": "피지컬 AI",
-        "title": "아두이노 × 바이브 코딩",
-        "desc": "AI에게 말해서 만드는 하드웨어 제어 코드와 회로 설계",
+        "title": "ESP32 × 바이브 코딩",
+        "desc": "AI에게 말해서 만드는 ==하드웨어 제어 코드==와 회로 설계",
         "duration": "16주 과정",
         "size": "6명"
       },
@@ -103,7 +296,7 @@
         "img": "/home/images/raspberry-pi-computer-iot.jpg",
         "levelBadge": "피지컬 AI",
         "title": "라즈베리파이 × 바이브 코딩",
-        "desc": "IoT·임베디드 시스템을 AI 오케스트레이션으로 설계하고 구현",
+        "desc": "카메라·AI 모델을 ==AI 오케스트레이션==으로 설계하고 구현",
         "duration": "16주 과정",
         "size": "6명"
       },
@@ -122,7 +315,12 @@
   "outreach": {
     "heading": "AI Maker Lab의 찾아가는 코딩 수업!",
     "subheading": "코딩교육이 필요한 공간에, 여기저기 달려갑니다.",
-    "grades": ["초등학교", "중학교", "고등학교", "대학교"],
+    "grades": [
+      "초등학교",
+      "중학교",
+      "고등학교",
+      "대학교"
+    ],
     "metrics": [
       {
         "icon": "GraduationCap",
@@ -142,7 +340,7 @@
       {
         "icon": "Package",
         "value": "95,090개",
-        "caption": "교육키트 누적 판매수"
+        "caption": "실습에 사용한 상용 부품 수"
       },
       {
         "icon": "Building2",
@@ -158,9 +356,15 @@
     "right": {
       "img": "/modern-coding-education-classroom-with-computers.jpg",
       "cardTitle": "온라인 스마트 시대 열기",
-      "cardLines": ["대상 · 전 연령대 맞춤형 코딩 교육"],
-      "hashtags": ["원격교육", "AIMakerLab", "메타버스교육", "4차산업혁명"]
+      "cardLines": [
+        "대상 · 전 연령대 맞춤형 코딩 교육"
+      ],
+      "hashtags": [
+        "원격교육",
+        "AIMakerLab",
+        "메타버스교육",
+        "4차산업혁명"
+      ]
     }
   }
 }
-

@@ -1,5 +1,6 @@
 "use client"
 
+import { Highlight } from "@/app/why-project/components/Highlight"
 import { useAboutSectionContent } from "../hooks/useAboutContent"
 import { useScrollReveal } from "../hooks/useScrollReveal"
 import { aboutColors, sectionBackgrounds, themeStyles } from "../config"
@@ -89,7 +90,7 @@ function EraRow({ item, index }: { item: EraItem; index: number }) {
           시대의 변화
         </div>
         <h3 className="mb-2 text-lg font-bold text-gray-200">{item.eraTitle}</h3>
-        <p className="text-sm leading-relaxed text-gray-400">{item.eraBody}</p>
+        <p className="text-sm leading-relaxed text-gray-400"><Highlight text={item.eraBody} /></p>
       </div>
 
       {/* 우리의 대응 (오른쪽 열) */}
@@ -104,7 +105,7 @@ function EraRow({ item, index }: { item: EraItem; index: number }) {
             </div>
           </div>
           <h3 className={`mb-2 text-lg font-bold ${theme.textDark}`}>{item.responseTitle}</h3>
-          <p className="mb-4 text-sm leading-relaxed text-gray-300">{item.responseBody}</p>
+          <p className="mb-4 text-sm leading-relaxed text-gray-300"><Highlight text={item.responseBody} /></p>
           <div className={`flex flex-wrap gap-2 ${alignRight ? "md:justify-end" : ""}`}>
             {item.tags.map((tag) => (
               <span

@@ -18,9 +18,20 @@ import type {
 /**
  * 학습 단계 구조도 타입 (Science 커리큘럼에서 재사용)
  */
-import type {
-  LearningPathData,
-} from "../../vive-coding/hooks/useAICodingCurriculumData";
+export interface LearningStep {
+  id: string;
+  title: string;
+  description: string;
+  number?: number;
+  duration?: string;
+  emphasis?: boolean;
+}
+
+export interface LearningPathData {
+  title: string;
+  description?: string;
+  steps: LearningStep[];
+}
 
 /**
  * AI 코딩 커리큘럼 전용 타입 정의

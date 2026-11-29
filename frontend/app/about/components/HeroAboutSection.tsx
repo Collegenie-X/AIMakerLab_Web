@@ -1,3 +1,4 @@
+import { Highlight } from "@/app/why-project/components/Highlight"
 import { useAboutSectionContent } from "../hooks/useAboutContent"
 import { themeText, themeColors } from "@/theme"
 import { aboutColors, heroIcons, sectionBackgrounds } from "../config"
@@ -53,9 +54,9 @@ export function HeroAboutSection() {
             {content.subtitle}
           </p>
           <p className={`${themeText.body} leading-relaxed ${aboutColors.body}`}>
-            {content.descriptions[0]}
+            <Highlight text={content.descriptions[0]} />
             <br />
-            {content.descriptions[1]}
+            <Highlight text={content.descriptions[1]} />
           </p>
         </div>
       </div>

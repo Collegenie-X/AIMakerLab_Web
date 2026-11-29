@@ -108,38 +108,50 @@
       ]
     },
     "vibe": {
-      "title": "웹 서비스 만들기",
-      "description": "AI로 빠르게 서비스 만들기",
+      "title": "심화반 · 14주 28시간",
+      "description": "나만의 서비스를 아이디어부터 상용화까지",
       "steps": [
         {
           "id": "step-1",
           "number": 1,
-          "title": "아이디어",
-          "description": "뭘 만들지 정하기"
+          "title": "문제 발견",
+          "description": "인터뷰 3명 · 문제 정의서"
         },
         {
           "id": "step-2",
           "number": 2,
-          "title": "AI로 코딩",
-          "description": "ChatGPT로 코드 만들기"
+          "title": "리서치",
+          "description": "경쟁 서비스 3개 분석"
         },
         {
           "id": "step-3",
           "number": 3,
-          "title": "화면 만들기",
-          "description": "화면 구성하기"
+          "title": "기획 · 설계",
+          "description": "기능 3개 · 화면 설계서"
         },
         {
           "id": "step-4",
           "number": 4,
-          "title": "AI 연결",
-          "description": "OpenAI API 붙이기"
+          "title": "프로토타입",
+          "description": "화면 → 데이터 → AI 기능 MVP"
         },
         {
           "id": "step-5",
           "number": 5,
-          "title": "배포하기",
-          "description": "서비스 올리기"
+          "title": "테스트 · 개선",
+          "description": "사용자 5명 · 전/후 비교"
+        },
+        {
+          "id": "step-6",
+          "number": 6,
+          "title": "출시 · 홍보",
+          "description": "실서비스 URL · 숏폼 영상"
+        },
+        {
+          "id": "step-7",
+          "number": 7,
+          "title": "발표",
+          "description": "쇼케이스 · 포트폴리오"
         }
       ]
     }
@@ -490,106 +502,143 @@
       },
       {
         "id": "vibe-project",
-        "title": "바이브 코딩 서비스 개발",
-        "description": "AI 도구로 웹 서비스 빠르게 만들기",
-        "difficulty": "초급",
+        "title": "바이브 코딩 심화반 · 상용화",
+        "description": "기본반에서 경험한 8개 실제 서비스 중 하나를 모델로, 나만의 서비스를 출시하고 운영합니다.",
+        "difficulty": "심화",
         "tabs": [
           {
-            "id": "12hours",
-            "label": "12시간 과정",
-            "duration": "12시간 (4주)",
-            "description": "간단한 AI 웹 서비스 만들기",
+            "id": "advanced-14w",
+            "label": "심화반",
+            "duration": "28시간 (14주)",
+            "description": "8개 모델 서비스 중 1개을(를) 모델로, 나만의 서비스를 아이디어부터 실제 출시·홍보까지 완성합니다.",
             "modules": [
               {
-                "id": "module-1",
-                "title": "아이디어 기획",
-                "duration": "2시간",
-                "detailDescription": "만들고 싶은 서비스 정의",
+                "id": "a1",
+                "title": "① 문제 발견 · ② 리서치",
+                "duration": "1~2주",
+                "detailDescription": "8개 모델 서비스 중 1개이(가) 풀고 있는 문제를 출발점으로, 내 주변의 진짜 문제를 찾습니다.",
                 "topics": [
-                  "아이디어 발굴",
-                  "기획서 작성"
+                  "내 주변 불편 수집 · 사용자 인터뷰 3명",
+                  "8개 모델 서비스 중 1개 포함 경쟁 서비스 3개 분석",
+                  "산출물: 문제 정의서 · 경쟁 분석표"
                 ]
               },
               {
-                "id": "module-2",
-                "title": "AI 활용 개발",
-                "duration": "4시간",
-                "detailDescription": "ChatGPT로 빠른 개발",
+                "id": "a2",
+                "title": "③ 기획 · 설계",
+                "duration": "3~4주",
+                "detailDescription": "핵심 기능을 3개만 남기고 화면 흐름을 설계합니다.",
                 "topics": [
-                  "ChatGPT 활용",
-                  "코드 생성"
+                  "사용자 시나리오(페르소나) 작성",
+                  "핵심 기능 3개: 문제를 푸는 핵심 화면 / 데이터 저장 / AI 기능 1개",
+                  "화면 흐름도 · 와이어프레임 (v0 · Figma)",
+                  "산출물: 기능 명세서 · 화면 설계서(.md)"
                 ]
               },
               {
-                "id": "module-3",
-                "title": "AI API 연동",
-                "duration": "4시간",
-                "detailDescription": "OpenAI API 통합",
+                "id": "a3",
+                "title": "④ 프론트 프로토타입",
+                "duration": "5~6주",
+                "detailDescription": "Cursor · Claude Code로 화면을 먼저 만들고, 화면만으로 먼저 검증합니다.",
                 "topics": [
-                  "API 키 발급",
-                  "API 연동"
+                  "메인 · 핵심 화면 바이브 코딩",
+                  "UI 다섯 눈: 위계 · 대비 · 간격 · 일관성 · 피드백",
+                  "친구 3명에게 화면 검증 → 1차 피드백"
                 ]
               },
               {
-                "id": "module-4",
-                "title": "배포",
-                "duration": "2시간",
-                "detailDescription": "서비스 런칭",
+                "id": "a4",
+                "title": "④ 데이터 · AI 기능 · 중간 발표",
+                "duration": "7~9주",
+                "detailDescription": "로컬 저장에서 DB로, 그리고 핵심 AI 기능 하나를 붙여 MVP를 완성합니다.",
                 "topics": [
-                  "배포",
-                  "테스트"
+                  "데이터 구조 설계 → Supabase 등 DB 연결",
+                  "LLM API로 핵심 AI 기능 1개 · 비용·안전 점검",
+                  "모델 서비스의 차별 기능 1개 응용",
+                  "8주차 중간 발표 · 동료 피드백"
+                ]
+              },
+              {
+                "id": "a5",
+                "title": "⑤ 사용자 테스트 · 개선",
+                "duration": "10~11주",
+                "detailDescription": "실제 사용자 5명 이상의 행동을 관찰하고, 근거를 가지고 고칩니다.",
+                "topics": [
+                  "사용자 5명 테스트 · 행동 관찰 기록",
+                  "버그 수정 · 모바일 화면 다듬기",
+                  "산출물: 사용자 테스트 보고서 · 개선 전/후 비교"
+                ]
+              },
+              {
+                "id": "a6",
+                "title": "⑥ 출시 · 홍보 (상용화)",
+                "duration": "12~13주",
+                "detailDescription": "도메인을 연결해 실서비스로 내놓고, 사람들이 찾아오게 만듭니다.",
+                "topics": [
+                  "도메인 연결 · Vercel 배포 · 개인정보처리방침·이용약관",
+                  "스토어 출시(앱은 보호자 계정) 또는 도메인 출시",
+                  "30초 숏폼 소개 영상 · 소개 페이지"
+                ]
+              },
+              {
+                "id": "a7",
+                "title": "⑦ 쇼케이스 · 포트폴리오",
+                "duration": "14주",
+                "detailDescription": "과정 전체를 발표하고 세특·면접에 쓸 포트폴리오로 정리합니다.",
+                "topics": [
+                  "온라인 쇼케이스 발표",
+                  "기획 보고서 · 성찰 기록 정리",
+                  "산출물: 실서비스 URL · 발표 자료 · 포트폴리오",
+                  "→ 방학 상용화 과정(8주)으로 이어서 지표 분석 · 자동화"
                 ]
               }
             ]
           },
           {
-            "id": "24hours",
-            "label": "24시간 과정",
-            "duration": "24시간 (8주)",
-            "description": "완성도 있는 AI 서비스 개발",
+            "id": "commercial-8w",
+            "label": "상용화 과정",
+            "duration": "방학 8주 (주 2회)",
+            "description": "심화반 결과물을 실제로 운영하며 반응을 보고 고치고, 반복 작업을 자동화합니다.",
             "modules": [
               {
-                "id": "module-1",
-                "title": "아이디어 기획",
-                "duration": "4시간",
-                "detailDescription": "전문적인 기획",
+                "id": "c1",
+                "title": "정하기 · 그리기",
+                "duration": "1~2주",
+                "detailDescription": "목표 사용자 · 지표를 정하고 디자인을 고도화합니다.",
                 "topics": [
-                  "시장 조사",
-                  "기획서",
-                  "와이어프레임"
+                  "기획 요약 1장",
+                  "와이어프레임 v2"
                 ]
               },
               {
-                "id": "module-2",
-                "title": "프론트엔드 개발",
-                "duration": "8시간",
-                "detailDescription": "React로 화면 구성",
+                "id": "c2",
+                "title": "만들기 · 고치기",
+                "duration": "3~5주",
+                "detailDescription": "로그인 · 데이터 저장 · 관리자 화면을 완성합니다.",
                 "topics": [
-                  "React 기초",
-                  "컴포넌트",
-                  "디자인"
+                  "동작하는 서비스",
+                  "GitHub Issue로 버그 관리",
+                  "보안 · 개인정보 점검"
                 ]
               },
               {
-                "id": "module-3",
-                "title": "AI API 연동",
-                "duration": "8시간",
-                "detailDescription": "여러 AI API 통합",
+                "id": "c3",
+                "title": "출시 · 알리기",
+                "duration": "6~7주",
+                "detailDescription": "도메인 · 스토어로 출시하고 숏폼으로 알립니다.",
                 "topics": [
-                  "OpenAI",
-                  "Claude",
-                  "API 최적화"
+                  "실서비스 URL",
+                  "숏폼 3편 · SNS 운영"
                 ]
               },
               {
-                "id": "module-4",
-                "title": "배포 및 운영",
-                "duration": "4시간",
-                "detailDescription": "배포 및 모니터링",
+                "id": "c4",
+                "title": "지표 · 자동화",
+                "duration": "8주",
+                "detailDescription": "사용 지표를 분석하고 반복 작업을 레시피 → 에이전트로 자동화합니다.",
                 "topics": [
-                  "배포",
-                  "도메인",
-                  "모니터링"
+                  "지표 리포트",
+                  "L0 수동 → L1 레시피 → L2 에이전트 → L3 자동화"
                 ]
               }
             ]

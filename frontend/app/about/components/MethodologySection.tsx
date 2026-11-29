@@ -1,3 +1,4 @@
+import { Highlight } from "@/app/why-project/components/Highlight"
 import { Card } from "@/components/ui/data-display/card"
 import { ArrowRight } from "lucide-react"
 import { useAboutSectionContent } from "../hooks/useAboutContent"
@@ -52,7 +53,7 @@ export function MethodologySection() {
                       {step.order}. {step.title}
                     </h3>
                     <p className={`text-sm ${theme.text}`}>
-                      {step.subtitle}
+                      <Highlight text={step.subtitle} />
                     </p>
                   </Card>
                 )
@@ -78,7 +79,7 @@ export function MethodologySection() {
                         {step.order}. {step.title}
                       </h3>
                       <p className={`text-sm ${theme.text}`}>
-                        {step.subtitle}
+                        <Highlight text={step.subtitle} />
                       </p>
                     </Card>
                     {idx < content.steps.length - 1 && (

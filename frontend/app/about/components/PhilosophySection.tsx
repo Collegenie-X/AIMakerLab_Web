@@ -5,6 +5,7 @@ import { useScrollReveal } from "../hooks/useScrollReveal"
 import { themeText, themeColors } from "@/theme"
 import { aboutColors, themeStyles, sectionBackgrounds, sectionDividers } from "../config"
 import { AiVsHumanDiagram } from "./AiVsHumanDiagram"
+import { Highlight } from "@/app/why-project/components/Highlight"
 import { philosophyVisuals, visualPalette } from "./PhilosophyVisuals"
 
 /**
@@ -111,7 +112,7 @@ function CapabilityCard({
         </div>
       </div>
       <h3 className="mb-3 text-xl font-bold text-white">{item.title}</h3>
-      <p className="text-sm leading-relaxed text-gray-300">{item.description}</p>
+      <p className="text-sm leading-relaxed text-gray-300"><Highlight text={item.description} /></p>
     </div>
   )
 }

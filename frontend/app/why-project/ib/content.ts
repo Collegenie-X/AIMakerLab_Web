@@ -33,7 +33,7 @@ export const ibContent = {
   },
   dp: {
     id: "dp",
-    label: "02 · DP 구조",
+    label: "04 · DP 구조",
     title: "6개 과목군 + 3개 코어, HL 3과목은 사실상 ==‘전공 예고’==",
     description:
       "DP 학생은 6개 과목군에서 한 과목씩 골라 ==3과목은 HL(고급, 240시간)==, ==3과목은 SL(표준, 150시간)==로 이수합니다. 어떤 HL 조합을 고르느냐가 곧 대학 전공 방향이 됩니다.",
@@ -48,7 +48,7 @@ export const ibContent = {
   },
   core: {
     id: "core",
-    label: "03 · DP 코어",
+    label: "05 · DP 코어",
     title: "IB의 심장, TOK · EE · CAS는 ==모두 ‘프로젝트’==입니다",
     description:
       "점수보다 중요한 것은 코어입니다. 세 가지 모두 ==스스로 질문을 세우고, 조사하고, 결과물로 증명==하는 프로젝트 구조로 되어 있습니다.",
@@ -78,7 +78,7 @@ export const ibContent = {
   },
   assess: {
     id: "assess",
-    label: "04 · 평가",
+    label: "06 · 평가",
     title: "외운 양이 아니라, ==증명한 깊이==로 점수가 매겨집니다",
     description:
       "시험도 대부분 서술·논술형이며 국제 공통 기준으로 채점합니다. ==24점 이상==이어야 디플로마를 받을 수 있습니다.",
@@ -90,7 +90,7 @@ export const ibContent = {
   },
   exam: {
     id: "exam",
-    label: "05 · 시험 문제",
+    label: "04 · 평가와 시험",
     title: "IB 시험은 ‘무엇을 아는가’보다 ==‘어떻게 논증하는가’==를 묻습니다",
     description:
       "IB 문제에는 요구 수준을 정하는 ==명령어(Command Term)==가 붙습니다. ‘정의하라’는 기억을, ‘평가하라 · 어느 정도인가’는 ==근거를 저울질해 내 판단을 내리는 힘==을 요구합니다. 배점이 큰 문항일수록 위쪽 단계입니다.",
@@ -173,7 +173,7 @@ export const ibContent = {
   },
   present: {
     id: "present",
-    label: "06 · 토론과 발표",
+    label: "05 · 토론과 발표",
     title: "PYP → MYP → DP, 단계마다 ==‘말로 증명하는 무대’==가 있습니다",
     description:
       "IB 교실은 강의보다 ==토론==이 길고, 배운 것은 반드시 ==발표와 질의응답==으로 증명합니다. 초등의 전시회에서 시작해 고등의 개인 구술 시험까지, 무대는 점점 커지고 질문은 점점 날카로워집니다.",
@@ -235,7 +235,7 @@ export const ibContent = {
   },
   practice: {
     id: "practice",
-    label: "07 · 실전 예시",
+    label: "06 · 실전",
     title: "한 장면씩 따라가 보는 ==IB 실전==",
     description:
       "한 학생의 2년, 실제 수업 시나리오, 15점 논술 답안, 토론 채점표까지 — 앞에서 설명한 IB 수업과 평가가 ==교실과 생기부에서 실제로 어떤 모습인지== 구체적인 예시로 보여 드립니다.",
@@ -385,8 +385,8 @@ export const ibContent = {
   },
   korea: {
     id: "korea",
-    label: "08 · 한국의 IB",
-    title: "==공교육이 IB를== 들여오고 있습니다",
+    label: "02 · 한국의 IB 지도",
+    title: "전국 ==800여 개 학교==가 IB의 문을 두드리고 있습니다",
     description:
       "2019년 대구·제주가 IBO와 협약해 ==한국어 DP==를 시작한 뒤, 경기·전북·대전·경북 등으로 빠르게 확산되고 있습니다. 공립 일반고 IB는 ==등록금이 없습니다.==",
     timeline: [
@@ -395,20 +395,47 @@ export const ibContent = {
       { year: "2025", title: "경기 확산", desc: "죽산고 등 경기 공립 DP 인증 잇따라" },
       { year: "2026", title: "전국 확대", desc: "전북 최초 DP 인증 · 국내 DP 고교 약 53개교" },
     ],
+    funnel: [
+      { name: "관심학교", count: 530, desc: "IB 도입을 검토하며 교사 연수 시작" },
+      { name: "후보학교", count: 128, desc: "IBO 심사 중 — 아직 디플로마 발급 불가" },
+      { name: "IB 월드스쿨", count: 148, desc: "정식 인증 — IBO 공식 검색에 등재" },
+    ],
     stages: [
       { name: "관심학교", desc: "IB 도입을 검토하며 교사 연수를 시작" },
       { name: "후보학교", desc: "IBO 심사 과정 — 아직 디플로마 발급 불가" },
       { name: "IB 월드스쿨", desc: "정식 인증 — IBO 공식 검색에 등재" },
     ],
+    map: {
+      asOf: "2026년 9월 · 아이비스쿨(ibschool.co.kr) 집계, 공립·사립 · 관심·후보·인증 단계 모두 포함",
+      totals: [
+        { value: "806", label: "전국 IB 관련 학교 (관심 포함)" },
+        { value: "148", label: "정식 인증 IB 월드스쿨" },
+        { value: "128", label: "IBO 심사 중인 후보학교" },
+        { value: "269", label: "공립 후보·월드스쿨 (2026.7, IB 한국)" },
+      ],
+      regions: [
+        { name: "경기", count: 362, note: "관심학교가 가장 많은 지역 · 공립 월드스쿨 34 · 후보 30" },
+        { name: "서울", count: 112, note: "2025년 이후 공립 도입 논의 본격화" },
+        { name: "대구", count: 98, note: "공립 월드스쿨 41 · 후보 27로 ==인증 기준 전국 1위==" },
+        { name: "인천", count: 46, note: "후보 고교 수업 공개, 월드스쿨 인증 추진" },
+        { name: "제주", count: 20, note: "2019년 대구와 함께 ==국내 공교육 IB 첫 도입==" },
+      ],
+      others: "부산 · 대전 · 충북 · 충남 · 전북 · 전남 · 경북 · 경남 · 강원 등도 시범·관심학교 운영 중",
+      links: [
+        { name: "아이비스쿨 — 전국 IB 학교 찾기", desc: "지역·단계별 지도 검색", href: "https://ibschool.co.kr/" },
+        { name: "IBO Find an IB World School", desc: "공식 인증 여부 최종 확인", href: "https://www.ibo.org/programmes/find-an-ib-school/" },
+        { name: "시·도교육청 IB 누리집", desc: "대구·제주·경기·충북 등 운영 현황", href: "https://www.cbe.go.kr/ib/cm/cntnts/cntntsView.do?mi=14904&cntntsId=36377" },
+      ],
+    },
     results: [
-      { school: "대구외고", desc: "DP 이수율 94.12% (세계 평균 80.01%), 평균 31점" },
-      { school: "경북대사대부고 1기", desc: "30명 중 19명 풀 디플로마, 38점 이상 5명" },
-      { school: "표선고 1기", desc: "26명 중 11명 풀 디플로마, 국내 주요 대학 진학" },
+      { school: "대구외고", desc: "IB 2기 졸업생 10명 ==전원 풀 디플로마==(100%), 평균 30.5점", home: "http://www.taegu-fh.hs.kr", source: "교육정보 뉴스(2025.1)", sourceHref: "https://www.edu4mc.or.kr/guide/news/view.html?newsitemid=01501201.20250126100036001" },
+      { school: "경북대사대부고 1기", desc: "30명 전원 이수 · 19명 풀 디플로마, 38점 이상 5명(최고 42점)", home: "https://knu.dge.hs.kr/knuh/main.do", source: "교육플러스(2024.1)", sourceHref: "https://www.edpl.co.kr/news/articleView.html?idxno=11337" },
+      { school: "표선고 1기", desc: "26명 중 11명 풀 디플로마, 국내 주요 대학 진학", home: "http://jjps.jje.hs.kr/", source: "교육플러스(2024.1)", sourceHref: "https://www.edpl.co.kr/news/articleView.html?idxno=11402" },
     ],
   },
   pyoseon: {
     id: "pyoseon",
-    label: "09 · 표선고로 보는 IB",
+    label: "07 · 표선고 사례",
     title: "제주 농어촌 공립고는 어떻게 ==수능 없이 서울대==에 갔을까",
     description:
       "표선고는 2021년 전국 최초로 ==전교생이 IB DP를 이수==하는 공립 일반고가 됐습니다. 이 학교를 예시로, IB 수업이 실제로 어떻게 돌아가고 왜 결과가 달라지는지 6가지로 펼쳐 봅니다.",
@@ -512,7 +539,7 @@ export const ibContent = {
   },
   admission: {
     id: "admission",
-    label: "10 · 입시",
+    label: "03 · 입시",
     title: "==국내 학종에도, 해외 대학에도== 통하는 이유",
     items: [
       { title: "국내 대입", desc: "IB 점수가 아니라 ==학생부(내신·세특)==로 평가받습니다. EE와 IA의 탐구 경험이 세특의 깊이를 만들고, 학생부종합전형이 주력 트랙이 됩니다.", color: "#a78bfa" },
@@ -523,7 +550,7 @@ export const ibContent = {
   },
   link: {
     id: "link",
-    label: "11 · AI Maker Lab",
+    label: "08 · AI Maker Lab",
     title: "IB가 요구하는 힘을, ==프로젝트로 미리== 기릅니다",
     description: "IB 학교에 가지 않더라도 IB가 길러내는 역량은 똑같이 필요합니다. AI Maker Lab의 프로젝트는 IB 코어와 1:1로 연결됩니다.",
     mapping: [
@@ -534,7 +561,7 @@ export const ibContent = {
     ],
     quote: "IB의 본질은 과목이 아니라, ==내 질문에서 시작해 끝까지 증명해 내는 경험==입니다.",
   },
-  source: "기준 시점 2026년 8월 · IBO Find an IB World School, 대구·제주·서울·경기·전북 교육청 IB 누리집, 학교알리미 등 공개 자료 및 ReadingClue 진로·입시 정보 참고",
+  source: "기준 시점 2026년 9월 · 아이비스쿨 전국 IB 학교 찾기, IB 한국 공립 집계, IBO Find an IB World School, 대구·제주·서울·경기·전북 교육청 IB 누리집, 학교알리미 등 공개 자료 및 ReadingClue 진로·입시 정보 참고",
   cta: {
     title: "IB식 탐구 프로젝트, 지금 시작해 보세요",
     description: "질문 설계부터 ==탐구 보고서·발표·결과물==까지, 학년에 맞는 탐구 프로젝트 과정을 설계해 드립니다.",

@@ -13,7 +13,7 @@ export const minervaContent = {
   },
   diff: {
     id: "diff",
-    label: "01 · 무엇이 다른가",
+    label: "02 · 무엇이 다른가",
     title: "대학의 상식을 전부 뒤집었습니다",
     description:
       "본부는 샌프란시스코에 있지만 고정된 캠퍼스가 없습니다. 미국 인가 4년제 학사 학위를 주면서도, ==교실·강의·시험 점수==라는 대학의 상식을 처음부터 다시 설계했습니다.",
@@ -28,7 +28,7 @@ export const minervaContent = {
   },
   seminar: {
     id: "seminar",
-    label: "03 · 수업 방식",
+    label: "04 · 수업 방식",
     title: "교과서는 집에서, 수업 시간은 토론과 증명으로",
     description:
       "미네르바는 ==뒤집힌 교실(Flipped Classroom)==의 극단입니다. 지식 습득은 수업 전에 끝내고, 90분 라이브 세미나에서는 ==읽은 것을 근거로 주장하고, 반박하고, 실제 사례에 적용==합니다. 교수가 설명하는 시간은 사실상 0분입니다.",
@@ -185,7 +185,7 @@ export const minervaContent = {
   },
   project: {
     id: "project",
-    label: "05 · 프로젝트식 교육",
+    label: "05 · 프로젝트와 4년",
     title: "한 학기 프로젝트는 6단계, 단계마다 꺼내 쓰는 렌즈가 다릅니다",
     description:
       "미네르바의 도시 프로젝트는 ==‘과제 받기 → 만들기 → 제출’이 아닙니다.== 파트너가 준 문제를 그대로 풀지 않고, 6개 렌즈로 ==문제부터 다시 정의==한 뒤 현장에서 검증합니다. 아래는 도쿄에서 진행될 수 있는 프로젝트를 6단계로 펼친 예시입니다.",
@@ -242,7 +242,7 @@ export const minervaContent = {
   },
   cases: {
     id: "cases",
-    label: "06 · 실제 기업 문제 해결",
+    label: "06 · 실제 기업 문제",
     title: "문제 해결 수업 = 실제 기업이 겪은 문제",
     description:
       "미네르바식 문제 해결은 가상의 연습 문제가 아닙니다. ==실제 기업이 실패하거나 고민한 케이스==를 놓고 6개 렌즈로 원인을 해부하고, ==“우리라면 어떻게 했을까”를 대안으로 제시==합니다. 아래 케이스를 눌러 보세요.",
@@ -510,7 +510,7 @@ export const minervaContent = {
   },
   admission: {
     id: "admission",
-    label: "10 · 입학",
+    label: "08 · 입학과 준비",
     title: "점수가 아니라, ‘어떻게 생각하고 무엇을 해냈는가’로 뽑습니다",
     description:
       "SAT·ACT·TOEFL 점수를 요구하지 않습니다. 대신 ==인터랙티브 챌린지==로 사고력을 보고, ==성취·프로젝트 자료==로 실행력을 봅니다.",
@@ -552,7 +552,7 @@ export const minervaContent = {
   },
   link: {
     id: "link",
-    label: "12 · AI Maker Lab",
+    label: "AI Maker Lab",
     title: "미네르바가 뽑는 학생은, 이미 ‘해 본’ 학생입니다",
     description:
       "미네르바식 교육은 대학에 가서 시작되는 것이 아닙니다. ==읽고 토론하고, 6개 렌즈로 실제 문제를 풀어 결과물로 보여 주는 경험==을 AI Maker Lab 프로젝트에서 미리 쌓을 수 있습니다.",

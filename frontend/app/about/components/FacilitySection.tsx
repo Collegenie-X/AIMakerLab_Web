@@ -1,3 +1,4 @@
+import { Highlight } from "@/app/why-project/components/Highlight"
 import { Card } from "@/components/ui/data-display/card"
 import { Sparkles, CheckCircle2 } from "lucide-react"
 import { useAboutSectionContent } from "../hooks/useAboutContent"
@@ -48,7 +49,7 @@ export function FacilitySection() {
                 ))}
               </h3>
               <p className={`mb-6 leading-relaxed ${themeText.body} ${aboutColors.body}`}>
-                {content.description}
+                <Highlight text={content.description} />
               </p>
 
               <div className="space-y-4">
@@ -57,7 +58,7 @@ export function FacilitySection() {
                     <CheckCircle2 className="mt-1 h-6 w-6 flex-shrink-0 text-green-500" />
                     <div>
                       <span className="font-semibold text-white">{f.title}</span>
-                      <p className="text-sm text-gray-300">{f.description}</p>
+                      <p className="text-sm text-gray-300"><Highlight text={f.description} /></p>
                     </div>
                   </div>
                 ))}

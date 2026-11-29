@@ -28,7 +28,6 @@ export const companyInfoItems: CompanyInfoItem[] = [
   { label: '회사명', value: '만랩'},
   { label: '대표자', value: '김종필'},
   { label: '사업자번호', value: '760-57-00294' },
-  { label: '통신판매업', value: '2025-하남시-0894' },
   { 
     label: '주소', 
     value: '경기도 하남시 풍산동 미사강변서로 16\n 하우스디스마트벨리 10층 F1046호' 
@@ -57,7 +56,6 @@ export const policyLinks: PolicyLink[] = [
   { label: '이용약관', href: '/terms' },
   { label: '개인정보취급방침', href: '/privacy' },
   { label: '이메일무단수집거부', href: '/email-policy' },
-  { label: '네이버 쇼핑몰', href: 'https://smartstore.naver.com', external: true },
 ]
 
 export const copyrightText = 'COPYRIGHT © 2019 AI Maker LAB ALL RIGHTS RESERVED.'

@@ -198,6 +198,7 @@ export const heroIcons = [
  */
 export const sectionBackgrounds = {
   hero: 'bg-gradient-to-br from-slate-950 via-purple-950 to-slate-950',
+  founder: 'bg-slate-950',
   philosophy: 'bg-gradient-to-br from-slate-950 to-purple-950/60',
   methodology: 'bg-gradient-to-br from-slate-950 to-slate-900',
   comparison: 'bg-slate-950',
@@ -236,6 +237,7 @@ export const sectionDividers = {
 
 export type SectionKey = 
   | 'hero' 
+  | 'founder'
   | 'philosophy' 
   | 'methodology' 
   | 'comparison' 
@@ -255,6 +257,7 @@ export const sectionsConfig: Array<{
   order: number
 }> = [
   { key: 'hero', enabled: true, order: 1 },
+  { key: 'founder', enabled: true, order: 1.5 },
   { key: 'philosophy', enabled: true, order: 2 },
   { key: 'methodology', enabled: true, order: 3 },
   { key: 'comparison', enabled: true, order: 4 },

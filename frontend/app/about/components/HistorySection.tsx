@@ -1,3 +1,4 @@
+import { Highlight } from "@/app/why-project/components/Highlight"
 import { useAboutSectionContent } from "../hooks/useAboutContent"
 import { themeText, themeColors } from "@/theme"
 import { aboutColors, sectionBackgrounds, sectionDividers } from "../config"
@@ -38,7 +39,7 @@ export function HistorySection() {
                   </h3>
                   <ul className={`space-y-2 ${aboutColors.body}`}>
                     {item.bullets.map((b, idx) => (
-                      <li key={idx}>• {b}</li>
+                      <li key={idx}>• <Highlight text={b} /></li>
                     ))}
                   </ul>
                 </div>

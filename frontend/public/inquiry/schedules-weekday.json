@@ -86,7 +86,7 @@
       "studentStep": 2
     },
     "educationKit": {
-      "name": "바이브 코딩 실습 키트 (1인)",
+      "name": "바이브 코딩 실습 자료 (1인)",
       "description": "수업용 워크북, 프롬프트 카드, AI 코딩 도구 실습 가이드로 구성됩니다. 학생 1인당 노트북 1대(기관 준비)가 필요하며, 하드웨어는 사용하지 않습니다.",
       "image": "/home/images/slide-vibe-coding.svg",
       "purchasePrice": 10000,
@@ -167,12 +167,12 @@
     "requirements": [
       "4인 1조 노트북 1대 이상 (USB 포트)",
       "인터넷 연결 환경",
-      "교육 키트 구매 또는 대여",
+      "실습 부품 구매 또는 대여 (기관 예산에 맞춰 구성)",
       "프로그래밍 경험 불필요"
     ],
     "faqs": [
       {
-        "question": "키트는 꼭 사야 하나요?",
+        "question": "실습 부품은 꼭 사야 하나요?",
         "answer": "구매와 대여 중 선택할 수 있습니다. 대여 시 수업 후 회수하며, 구매 시 학생들이 수업 후에도 계속 활용할 수 있습니다."
       },
       {
@@ -193,8 +193,8 @@
       "rentalPerKit": 20000
     },
     "educationKit": {
-      "name": "피지컬 AI 스타터 키트 (ESP32-CAM)",
-      "description": "ESP32-CAM 보드, 브레드보드, LED·부저·점퍼선, USB 케이블, 실습 가이드가 포함된 4인 1조 키트입니다.",
+      "name": "피지컬 AI 실습 부품 (ESP32-CAM · 상용 제품)",
+      "description": "ESP32-CAM 보드, 브레드보드, LED·부저·점퍼선, USB 케이블, 실습 가이드로 이루어진 4인 1조 구성입니다. 전용 키트가 아닌 시중 상용 부품을 기관 예산에 맞춰 조합하며, 외형은 카드보드로 간단히 만듭니다.",
       "image": "/home/images/arduino-electronics-circuit.jpg",
       "purchasePrice": 55000,
       "purchaseUnit": "4인 1조",
@@ -336,7 +336,7 @@
       "studentStep": 2
     },
     "educationKit": {
-      "name": "바이브 코딩 실습 키트 (1인)",
+      "name": "바이브 코딩 실습 자료 (1인)",
       "description": "수업용 워크북, 프롬프트 카드, AI 코딩 도구 실습 가이드로 구성됩니다. 학생 1인당 노트북 1대(기관 준비)가 필요하며, 하드웨어는 사용하지 않습니다.",
       "image": "/home/images/slide-vibe-coding.svg",
       "purchasePrice": 10000,
@@ -453,7 +453,7 @@
     "requirements": [
       "4인 1조 노트북 1대 이상",
       "주행 트랙 설치 공간 (교실 바닥 가능)",
-      "교육 키트 구매 또는 대여",
+      "실습 부품 구매 또는 대여 (기관 예산에 맞춰 구성)",
       "중학생 이상 권장"
     ],
     "faqs": [
@@ -479,8 +479,8 @@
       "rentalPerKit": 20000
     },
     "educationKit": {
-      "name": "라즈베리파이 AI 자율주행 키트",
-      "description": "라즈베리파이, 카메라 모듈, 모터 드라이버, 차체·바퀴, 배터리, 실습 가이드가 포함된 4인 1조 키트입니다.",
+      "name": "라즈베리파이 AI 자율주행 실습 부품 (상용 제품)",
+      "description": "라즈베리파이, 카메라 모듈, 모터 드라이버, 차체·바퀴, 배터리, 실습 가이드로 이루어진 4인 1조 구성입니다. 전용 키트가 아닌 시중 상용 부품을 기관 예산에 맞춰 조합하며, 외형은 카드보드로 간단히 만듭니다.",
       "image": "/home/images/raspberry-pi-computer-iot.jpg",
       "purchasePrice": 55000,
       "purchaseUnit": "4인 1조",
@@ -622,7 +622,7 @@
       "studentStep": 2
     },
     "educationKit": {
-      "name": "바이브 코딩 실습 키트 (1인)",
+      "name": "바이브 코딩 실습 자료 (1인)",
       "description": "수업용 워크북, 프롬프트 카드, AI 코딩 도구 실습 가이드로 구성됩니다. 학생 1인당 노트북 1대(기관 준비)가 필요하며, 하드웨어는 사용하지 않습니다.",
       "image": "/home/images/slide-vibe-coding.svg",
       "purchasePrice": 10000,
@@ -739,7 +739,7 @@
     "requirements": [
       "4인 1조 노트북 1대 이상 + 대시보드 작업용 노트북",
       "Wi-Fi 연결 환경",
-      "교육 키트 구매 또는 대여",
+      "실습 부품 구매 또는 대여 (기관 예산에 맞춰 구성)",
       "중학생 이상 권장"
     ],
     "faqs": [
@@ -765,8 +765,8 @@
       "rentalPerKit": 20000
     },
     "educationKit": {
-      "name": "피지컬 AI IoT 프로젝트 키트",
-      "description": "ESP32·ESP32-CAM 보드, 온습도·조도 센서, LED·서보모터, 브레드보드와 케이블, 실습 가이드가 포함된 4인 1조 키트입니다. 웹 대시보드 실습 자료가 함께 제공됩니다.",
+      "name": "피지컬 AI IoT 실습 부품 (상용 제품)",
+      "description": "ESP32·ESP32-CAM 보드, 온습도·조도 센서, LED·서보모터, 브레드보드와 케이블, 실습 가이드로 이루어진 4인 1조 구성입니다. 전용 키트가 아닌 시중 상용 부품을 기관 예산에 맞춰 조합하며, 외형은 카드보드로 간단히 만듭니다. 웹 대시보드 실습 자료가 함께 제공됩니다.",
       "image": "/home/images/smart-home-iot-device.jpg",
       "purchasePrice": 55000,
       "purchaseUnit": "4인 1조",

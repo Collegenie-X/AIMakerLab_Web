@@ -4,6 +4,7 @@ import { Card, CardContent } from "@/components/ui/data-display/card";
 import { Button } from "@/components/ui/buttons/button";
 import { ArrowRight, Clock, Users } from "lucide-react";
 import type { HomeTextConfig } from "../types";
+import { Hl, stripHl } from "@/lib/highlight";
 
 const courseEmojis = ["📱", "🔌", "🖥️", "🌐"];
 
@@ -21,8 +22,8 @@ export function CurriculumSection({ text }: CurriculumSectionProps) {
           <div className="ai-chip mb-4 border-violet-400/30 bg-violet-500/10 text-violet-300">
             📚 {text.sectionBadge}
           </div>
-          <h2 className="mb-4 text-3xl font-bold text-white">{text.heading} 🎯</h2>
-          <p className="text-lg text-white/50">{text.subheading}</p>
+          <h2 className="mb-4 text-3xl font-bold text-white"><Hl text={text.heading} /> 🎯</h2>
+          <p className="text-lg text-white/50"><Hl text={text.subheading} /></p>
         </div>
 
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
@@ -32,7 +33,7 @@ export function CurriculumSection({ text }: CurriculumSectionProps) {
                 <div className="aspect-video overflow-hidden relative">
                   <img
                     src={item.img}
-                    alt={item.title}
+                    alt={stripHl(item.title)}
                     className="h-full w-full object-cover transition-transform group-hover:scale-110"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-gray-950/60 to-transparent" />
@@ -44,8 +45,8 @@ export function CurriculumSection({ text }: CurriculumSectionProps) {
                   </div>
                 </div>
                 <CardContent className="pt-4">
-                  <h3 className="mb-2 text-lg font-semibold text-white group-hover:text-violet-400 transition-colors">{item.title}</h3>
-                  <p className="mb-3 text-sm text-white/50">{item.desc}</p>
+                  <h3 className="mb-2 text-lg font-semibold text-white group-hover:text-violet-400 transition-colors"><Hl text={item.title} /></h3>
+                  <p className="mb-3 text-sm text-white/50"><Hl text={item.desc} /></p>
                   <div className="flex items-center gap-4 text-xs text-white/40">
                     <span className="flex items-center gap-1">
                       🕐 {item.duration}

@@ -1,5 +1,6 @@
 "use client"
 
+import { Highlight } from "@/app/why-project/components/Highlight"
 import { Card } from "@/components/ui/data-display/card"
 import { useAboutSectionContent } from "../hooks/useAboutContent"
 import { useScrollReveal } from "../hooks/useScrollReveal"
@@ -73,7 +74,7 @@ export function ComparisonSection() {
                       <td className="bg-purple-500/10 p-4 font-medium text-purple-100">
                         <span className="flex items-center justify-center gap-2 text-center">
                           <CheckMark />
-                          {row.aimakeLab}
+                          <Highlight text={row.aimakeLab} />
                         </span>
                       </td>
                     </tr>
@@ -102,7 +103,7 @@ export function ComparisonSection() {
                     <CheckMark />
                     <span>
                       <span className="mr-1 font-semibold">{content.columns.lab}</span>
-                      {row.aimakeLab}
+                      <Highlight text={row.aimakeLab} />
                     </span>
                   </div>
                 </div>

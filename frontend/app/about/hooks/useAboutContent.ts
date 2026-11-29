@@ -75,6 +75,7 @@ export type ProjectsSectionContent = {
     theme: 'blue' | 'purple' | 'green' | 'yellow' | 'pink' | 'orange'
     icon: 'bot' | 'smartphone' | 'home' | 'music' | 'brain' | 'gamepad'
     url?: string
+    image?: string
   }>
 }
 
@@ -127,8 +128,35 @@ export type HistorySectionContent = {
   items: HistoryItem[]
 }
 
+export type FounderTrack = {
+  id: string
+  icon: 'cpu' | 'code'
+  color: 'orange' | 'purple' | 'blue' | 'green' | 'pink' | 'yellow'
+  title: string
+  line: string
+  body: string
+  steps?: string[]
+}
+
+export type FounderSectionContent = {
+  eyebrow: string
+  name: string
+  role: string
+  quote: string
+  intro: string[]
+  stats: { value: string; label: string }[]
+  tracks: FounderTrack[]
+  career: { period: string; org: string; desc: string }[]
+  teaching: string[]
+  books: string[]
+  education: string
+  photosHeading?: string
+  photos?: { src: string; caption: string }[]
+}
+
 export type AboutContent = {
   hero: AboutHeroContent
+  founder: FounderSectionContent
   philosophy: PhilosophySectionContent
   methodology: MethodologySectionContent
   comparison: ComparisonSectionContent

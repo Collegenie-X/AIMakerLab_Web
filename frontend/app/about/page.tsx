@@ -4,6 +4,7 @@ import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import {
   HeroAboutSection,
+  FounderSection,
   PhilosophySection,
   MethodologySection,
   ComparisonSection,
@@ -21,6 +22,7 @@ import { getEnabledSections, type SectionKey } from "./config"
  */
 const sectionComponents: Record<SectionKey, React.ComponentType> = {
   hero: HeroAboutSection,
+  founder: FounderSection,
   philosophy: PhilosophySection,
   methodology: MethodologySection,
   comparison: ComparisonSection,

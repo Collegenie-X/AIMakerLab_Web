@@ -12,7 +12,7 @@ type Row = {
   coding: string;
   /** 메이커 · 로봇 교실 (하드웨어만) */
   maker: string;
-  /** 두 축을 결합한 우리 */
+  /** 3축을 결합한 우리 */
   ours: string;
   score: number;
 };
@@ -55,7 +55,7 @@ const rows: Row[] = [
     axis: "학년 연계",
     coding: "학년마다 새 언어를 다시 시작",
     maker: "학년마다 새 키트를 다시 구매",
-    ours: "초 → 중 → 고 → 대학, 하나의 길로 누적",
+    ours: "같은 상용 보드로 초 → 중 → 고 → 대학 누적",
     score: 92,
   },
   {
@@ -129,7 +129,7 @@ export function ComparisonSection() {
           <p className="mx-auto max-w-2xl text-lg text-white/50">
             소프트웨어만 가르치는 곳과 하드웨어만 만지는 곳 사이에서,
             <br className="hidden md:block" />
-            저희는 <span className="text-white/85">두 축을 하나의 프로젝트로 묶습니다</span>.
+            저희는 <mark className="hl-mark">실제로 쓰이는 서비스와 제품</mark>을 목표로 필요한 축을 골라 만듭니다.
           </p>
         </div>
 

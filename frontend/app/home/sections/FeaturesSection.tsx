@@ -3,6 +3,7 @@ import { Card, CardContent } from "@/components/ui/data-display/card";
 import type { HomeTextConfig } from "../types";
 import { useScrollReveal } from "../hooks/useScrollReveal";
 import { FeatureArt } from "../components/HomeArt";
+import { Hl } from "@/lib/highlight";
 
 
 
@@ -30,8 +31,8 @@ export function FeaturesSection({ text }: FeaturesSectionProps) {
           <div className="ai-chip mb-4 border-indigo-400/30 bg-indigo-500/10 text-indigo-300">
             🎓 WHY AI MAKER LAB
           </div>
-          <h2 className="mb-4 text-3xl font-bold text-white md:text-4xl">{text.heading} 🤔</h2>
-          <p className="text-lg text-white/50">{text.subheading}</p>
+          <h2 className="mb-4 text-3xl font-bold text-white md:text-4xl"><Hl text={text.heading} /> 🤔</h2>
+          <p className="break-keep text-lg text-white/50"><Hl text={text.subheading} /></p>
         </div>
 
         <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
@@ -47,8 +48,8 @@ export function FeaturesSection({ text }: FeaturesSectionProps) {
                     <div className="mb-5 overflow-hidden rounded-2xl transition-transform duration-300 group-hover:scale-[1.02]">
                       <FeatureArt icon={item.icon} />
                     </div>
-                    <h3 className="mb-2 text-xl font-semibold text-white transition-colors group-hover:text-violet-400">{item.title}</h3>
-                    <p className="text-white/50">{item.desc}</p>
+                    <h3 className="mb-2 text-xl font-semibold text-white transition-colors group-hover:text-violet-400"><Hl text={item.title} /></h3>
+                    <p className="text-white/50"><Hl text={item.desc} /></p>
                   </CardContent>
                 </Card>
               </div>

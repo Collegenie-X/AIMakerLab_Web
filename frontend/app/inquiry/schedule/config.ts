@@ -446,10 +446,10 @@ export function getScheduleTexts(type: ScheduleType): ScheduleTexts {
     reply: "답변",
     answered: "답변 완료",
     unanswered: "답변 대기",
-    educationKit: "교구재 정보",
+    educationKit: "실습 부품",
     kitPurchase: "구매",
     kitRental: "대여",
-    kitDescription: "교구재 설명",
+    kitDescription: "부품 구성",
     viewProduct: "제품 상세보기",
   }
 
@@ -458,7 +458,7 @@ export function getScheduleTexts(type: ScheduleType): ScheduleTexts {
     refundTitle: "🎯 간편한 문의 방법",
     refundDesc: "마음에 드는 커리큘럼을 찾으셨나요? 각 수업 카드의 '문의하기' 버튼을 클릭하면 해당 수업 정보가 자동으로 입력된 문의 폼이 열립니다. 3시간/6시간/12시간 중에서 기관 상황에 맞는 시간을 선택하시면 됩니다!",
     capacityTitle: "💰 유연한 가격 구성",
-    capacityDesc: "수강료는 '교육 키트(재료비) + 강사료'로 구성됩니다. 피지컬 AI 수업은 4인 1조 키트 기준, 바이브 코딩 수업은 1인 워크북·AI 실습 기준으로 재료비가 계산되며, 강사료는 시간당 50,000원입니다. 키트는 구매 또는 대여 중 선택할 수 있고, 각 커리큘럼 카드에서 인원수를 조정하면 예상 비용이 바로 계산됩니다.",
+    capacityDesc: "수강료는 '실습 부품(재료비) + 강사료'로 구성됩니다. AI Maker Lab은 전용 키트를 판매하지 않고, 기관 예산에 맞춰 시중 상용 제품(ESP32·라즈베리파이·센서 등)으로 수업을 구성합니다. 외형은 카드보드로 간단히 만들고 하드웨어와 바이브 코딩에 집중합니다. 피지컬 AI 수업은 4인 1조 기준, 바이브 코딩 수업은 1인 워크북·AI 실습 기준으로 재료비가 계산되며, 강사료는 시간당 50,000원입니다. 부품은 구매 또는 대여 중 선택할 수 있고, 각 커리큘럼 카드에서 인원수를 조정하면 예상 비용이 바로 계산됩니다.",
     contactTitle: "📍 출강 가능 지역",
     contactDesc: "서울, 경기는 기본 출강 지역이며 전국 어디든 방문 가능합니다. 학교, 기업, 도서관, 복지관 등 어디든 찾아갑니다. 최소 인원 10명부터 최대 30명까지 진행 가능하며, 인원과 장소에 따라 맞춤 견적을 제공해드립니다.",
   }
@@ -468,7 +468,7 @@ export function getScheduleTexts(type: ScheduleType): ScheduleTexts {
     return {
       heroTitle: "출강 교육 커리큘럼",
       heroSubtitle: "피지컬 AI와 바이브 코딩, 두 가지에 집중한 출강 수업입니다.",
-      heroDescription: "3시간, 6시간, 12시간 중 선택하세요. 수강료는 교육 키트(재료비)와 강사료로 나뉘어 있어 인원수에 맞춰 바로 견적을 확인할 수 있습니다.",
+      heroDescription: "3시간, 6시간, 12시간 중 선택하세요. 수강료는 실습 부품(재료비)과 강사료로 나뉘어 있어 인원수에 맞춰 바로 견적을 확인할 수 있습니다.",
       monthPrefix: "",
       monthSuffix: " 추천 커리큘럼",
       listEmpty: "해당 시간대 커리큘럼을 준비 중입니다.",
