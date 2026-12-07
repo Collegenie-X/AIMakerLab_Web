@@ -72,7 +72,7 @@ export function SoloVsOrchestraSvg() {
 /** 7단계 각각을 한눈에 보여 주는 장면 그림 */
 export function StageScene({ index, color }: { index: number; color: string }) {
   const c = color
-  const caption = ["불편 10개 → 문제 1개", "시안 3개 → 1개 선택", "설명 → 코드 → 동작 확인", "피드백 → 분류 → 상위 3개만", "git push → 누구나 여는 주소", "20초 숏폼 → 첫 사용자", "숫자 → 다음 한 수 → 레시피"][index]
+  const caption = ["불편 10개 → 문제 1개", "시안 3개 → 1개 선택 + 이유", "설명 → 코드 → 동작 확인", "피드백 → 분류 → 급한 것만 지금", "git push → 누구나 여는 주소", "20초 숏폼 → 조회 → 가입", "숫자 → 다음 한 수 → 레시피"][index]
   const scenes = [
     // 0 정하기 — 불편 메모 여러 장 → 깔때기 → 한 문장 문제 카드
     <g key="0">
@@ -104,149 +104,171 @@ export function StageScene({ index, color }: { index: number; color: string }) {
       <circle cx="304" cy="44" r="10" fill="#34d399" />
       <path d="M299 44 l3.5 3.5 l6 -7" fill="none" stroke={BG} strokeWidth="2" strokeLinecap="round" />
     </g>,
-    // 1 그리기
+    // 1 그리기 — 시안 3개 → 사람이 1개 고름 (이유 메모)
     <g key="1">
-      {[0, 1, 2].map((k) => {
-        const x = 44 + k * 88
-        const on = k === 1
+      <text x="110" y="16" textAnchor="middle" fontSize="9" fontWeight="700" fill="#9ca3af">AI가 그린 화면 시안 3개</text>
+      {["카드형", "리스트형", "퀴즈형"].map((t, k) => {
+        const x = 14 + k * 68
+        const on = k === 2
         return (
-          <g key={k} opacity={on ? 1 : 0.55}>
-            <rect x={x} y="18" width="56" height="100" rx="9" fill={BG} stroke={on ? c : "#6b7280"} strokeWidth={on ? 2.2 : 1.4} />
-            <rect x={x + 8} y="28" width="40" height={k === 0 ? 30 : 18} rx="3" fill={on ? c : "#6b7280"} fillOpacity="0.35" />
-            <rect x={x + 8} y={k === 0 ? 64 : 52} width={k === 2 ? 18 : 40} height="6" rx="3" fill="#9ca3af" fillOpacity="0.6" />
-            <rect x={x + 8} y={k === 0 ? 76 : 64} width="28" height="6" rx="3" fill="#9ca3af" fillOpacity="0.4" />
-            <rect x={x + 8} y="100" width="40" height="10" rx="5" fill={on ? c : "#6b7280"} fillOpacity={on ? 0.9 : 0.4} />
-            <text x={x + 28} y="134" textAnchor="middle" fontSize="11" fontWeight="800" fill={on ? c : "#6b7280"}>{"ABC"[k]}안</text>
+          <g key={t} opacity={on ? 1 : 0.5}>
+            <rect x={x} y="24" width="56" height="92" rx="9" fill={BG} stroke={on ? c : "#6b7280"} strokeWidth={on ? 2.2 : 1.3} />
+            {k === 0 && <rect x={x + 8} y="36" width="40" height="40" rx="5" fill="#9ca3af" fillOpacity="0.35" />}
+            {k === 1 && [0, 1, 2, 3].map((r) => <rect key={r} x={x + 8} y={36 + r * 11} width="40" height="7" rx="3" fill="#9ca3af" fillOpacity="0.45" />)}
+            {k === 2 && (
+              <g>
+                <text x={x + 28} y="48" textAnchor="middle" fontSize="10" fontWeight="800" fill="#f9fafb">apple?</text>
+                {[0, 1].map((r) => <rect key={r} x={x + 8} y={56 + r * 12} width="40" height="8" rx="4" fill={r === 0 ? c : "#ffffff22"} />)}
+              </g>
+            )}
+            <text x={x + 28} y="106" textAnchor="middle" fontSize="9" fontWeight="800" fill={on ? c : "#9ca3af"}>{t}</text>
           </g>
         )
       })}
-      <circle cx="184" cy="20" r="11" fill="#34d399">
-        <animate attributeName="r" values="11;13;11" dur="1.6s" repeatCount="indefinite" />
-      </circle>
-      <path d="M178.5 20 l4 4 l7 -8" fill="none" stroke={BG} strokeWidth="2.2" strokeLinecap="round" />
+      <circle cx="206" cy="26" r="10" fill="#34d399"><animate attributeName="r" values="10;12;10" dur="1.6s" repeatCount="indefinite" /></circle>
+      <path d="M201 26 l3.5 3.5 l6 -7" fill="none" stroke={BG} strokeWidth="2" strokeLinecap="round" />
+      <path d="M216 70 H230" stroke={c} strokeWidth="1.6" /><path d="M226 65 l5 5 l-5 5" fill="none" stroke={c} strokeWidth="1.6" />
+      <g transform="rotate(3 272 70)">
+        <rect x="234" y="34" width="76" height="72" rx="5" fill="#fef3c7" />
+        <text x="272" y="52" textAnchor="middle" fontSize="9.5" fontWeight="900" fill="#78350f">고른 이유</text>
+        <text x="242" y="70" fontSize="8.5" fill="#78350f">· 3초 안에 시작</text>
+        <text x="242" y="84" fontSize="8.5" fill="#78350f">· 게임처럼 재밌음</text>
+        <text x="242" y="98" fontSize="8.5" fill="#78350f">· 버튼이 큼</text>
+      </g>
     </g>,
-    // 2 만들기
+    // 2 만들기 — 말 → AI 코드 → 폰에서 동작
     <g key="2">
-      <path d="M18 36 h72 a7 7 0 0 1 7 7 v30 a7 7 0 0 1 -7 7 h-50 l-10 9 v-9 h-12 a7 7 0 0 1 -7 -7 v-30 a7 7 0 0 1 7 -7z" fill={BG} stroke="#e5e7eb" strokeWidth="1.5" />
-      <rect x="24" y="48" width="58" height="5" rx="2.5" fill="#e5e7eb" fillOpacity="0.7" />
-      <rect x="24" y="60" width="40" height="5" rx="2.5" fill="#e5e7eb" fillOpacity="0.4" />
-      <text x="54" y="108" textAnchor="middle" fontSize="10" fill="#9ca3af">말로 설명</text>
-      <path d="M102 60 H118" stroke={c} strokeWidth="1.8" /><path d="M114 55 l6 5 l-6 5" fill="none" stroke={c} strokeWidth="1.8" />
-      <rect x="124" y="24" width="78" height="76" rx="8" fill="#0f172a" stroke={c} strokeWidth="1.6" />
-      {[0, 1, 2, 3, 4].map((r) => (
-        <rect key={r} x={132 + (r % 3) * 6} y={36 + r * 12} width={[44, 30, 50, 24, 38][r]} height="5" rx="2.5" fill={[c, "#f472b6", "#a3e635", c, "#fbbf24"][r]} fillOpacity="0.8">
-          <animate attributeName="width" values={`0;${[44, 30, 50, 24, 38][r]}`} dur="0.5s" begin={`${r * 0.4}s`} fill="freeze" />
-        </rect>
+      {["① 말로 설명", "② AI가 코드", "③ 눌러서 확인"].map((t, i) => (
+        <text key={t} x={54 + i * 106} y="16" textAnchor="middle" fontSize="9" fontWeight="800" fill={i === 2 ? "#34d399" : c}>{t}</text>
       ))}
-      <text x="163" y="114" textAnchor="middle" fontSize="10" fill="#9ca3af">AI가 코드 작성</text>
-      <path d="M208 60 H224" stroke={c} strokeWidth="1.8" /><path d="M220 55 l6 5 l-6 5" fill="none" stroke={c} strokeWidth="1.8" />
-      <rect x="230" y="24" width="76" height="76" rx="8" fill={BG} stroke="#34d399" strokeWidth="1.6" />
-      <path d="M230 38 H306" stroke="#34d399" strokeOpacity="0.5" />
-      {[0, 1, 2].map((k) => <circle key={k} cx={238 + k * 8} cy="31" r="2" fill="#34d399" fillOpacity="0.7" />)}
-      <rect x="244" y="48" width="48" height="30" rx="6" fill="#34d399" fillOpacity="0.2" stroke="#34d399" />
-      <text x="268" y="67" textAnchor="middle" fontSize="10" fontWeight="800" fill="#d1fae5">apple</text>
-      <rect x="252" y="84" width="32" height="8" rx="4" fill="#34d399" />
-      <text x="268" y="114" textAnchor="middle" fontSize="10" fill="#9ca3af">직접 눌러 확인</text>
+      <path d="M10 30 h88 a7 7 0 0 1 7 7 v44 a7 7 0 0 1 -7 7 h-60 l-10 10 v-10 h-18 a7 7 0 0 1 -7 -7 v-44 a7 7 0 0 1 7 -7z" fill={BG} stroke="#e5e7eb" strokeWidth="1.4" />
+      <text x="16" y="48" fontSize="8.5" fill="#e5e7eb">“단어 보여 주고</text>
+      <text x="16" y="62" fontSize="8.5" fill="#e5e7eb">뜻 4개 중 고르는</text>
+      <text x="16" y="76" fontSize="8.5" fill="#e5e7eb">퀴즈 만들어 줘”</text>
+      <path d="M108 60 H118" stroke={c} strokeWidth="1.6" /><path d="M114 55 l5 5 l-5 5" fill="none" stroke={c} strokeWidth="1.6" />
+      <rect x="122" y="26" width="90" height="84" rx="8" fill="#0f172a" stroke={c} strokeWidth="1.5" />
+      {["function Quiz() {", "  const [w] = …", "  return <Card", "    word={w} />", "}"].map((l, r) => (
+        <text key={r} x="128" y={42 + r * 14} fontSize="7.5" fontFamily="monospace" fill={[c, "#f472b6", "#a3e635", "#a3e635", c][r]} opacity="0">
+          {l}
+          <animate attributeName="opacity" values="0;1" dur="0.3s" begin={`${r * 0.35}s`} fill="freeze" />
+        </text>
+      ))}
+      <path d="M216 60 H226" stroke={c} strokeWidth="1.6" /><path d="M222 55 l5 5 l-5 5" fill="none" stroke={c} strokeWidth="1.6" />
+      <rect x="236" y="22" width="56" height="96" rx="10" fill={BG} stroke="#34d399" strokeWidth="1.6" />
+      <text x="264" y="44" textAnchor="middle" fontSize="10" fontWeight="900" fill="#f9fafb">apple</text>
+      {["사과", "포도"].map((t, i) => (
+        <g key={t}>
+          <rect x="243" y={52 + i * 18} width="42" height="13" rx="6" fill={i === 0 ? "#34d399" : "#ffffff18"} />
+          <text x="264" y={61.5 + i * 18} textAnchor="middle" fontSize="8" fontWeight="700" fill={i === 0 ? BG : "#d1d5db"}>{t}</text>
+        </g>
+      ))}
+      <text x="264" y="104" textAnchor="middle" fontSize="8.5" fontWeight="800" fill="#34d399">정답! ✓</text>
+      <circle cx="275" cy="62" r="5" fill="#fff" fillOpacity="0.6"><animate attributeName="r" values="3;9;3" dur="1.4s" repeatCount="indefinite" /><animate attributeName="fill-opacity" values="0.7;0;0.7" dur="1.4s" repeatCount="indefinite" /></circle>
     </g>,
-    // 3 고치기
+    // 3 고치기 — 친구 피드백 → 3칸 분류 → 이번엔 상위 3개만
     <g key="3">
-      {[0, 1, 2, 3, 4].map((k) => {
-        const x = 48 + k * 56
-        const col = ["#f87171", "#fbbf24", "#f87171", "#6b7280", "#fbbf24"][k]
-        const to = [80, 160, 80, 240, 160][k]
+      <text x="56" y="16" textAnchor="middle" fontSize="9" fontWeight="700" fill="#9ca3af">친구 5명의 피드백</text>
+      {["로그인 안 됨", "글씨 작음", "다크모드!", "느려요", "공유 기능!"].map((t, i) => {
+        const kind = [0, 1, 2, 0, 2][i]
+        const col = ["#f87171", "#fbbf24", "#6b7280"][kind]
         return (
-          <g key={k}>
-            <circle cx={x} cy="26" r="8" fill="none" stroke="#e5e7eb" strokeWidth="1.6" />
-            <path d={`M${x - 12} 50 c0 -10 5 -14 12 -14 s12 4 12 14`} fill="none" stroke="#e5e7eb" strokeWidth="1.6" />
-            <path d={`M${x} 54 Q${x} 74 ${to} 88`} fill="none" stroke={col} strokeOpacity="0.6" strokeDasharray="3 4" />
-            <circle r="3" fill={col}>
-              <animateMotion dur="2.4s" begin={`${k * 0.3}s`} repeatCount="indefinite" path={`M${x} 54 Q${x} 74 ${to} 88`} />
-            </circle>
+          <g key={t}>
+            <rect x="10" y={24 + i * 20} width="92" height="16" rx="8" fill={col} fillOpacity="0.14" stroke={col} strokeOpacity="0.6" />
+            <text x="56" y={35 + i * 20} textAnchor="middle" fontSize="8.5" fontWeight="700" fill="#e5e7eb">💬 {t}</text>
+            <path d={`M104 ${32 + i * 20} Q140 ${32 + i * 20} 156 ${36 + kind * 34}`} fill="none" stroke={col} strokeOpacity="0.5" strokeDasharray="2 3" />
           </g>
         )
       })}
       {[
-        { x: 44, t: "버그", col: "#f87171" },
-        { x: 124, t: "불편", col: "#fbbf24" },
-        { x: 204, t: "새 요청", col: "#6b7280" },
-      ].map((b, i) => (
+        { t: "버그", n: "2", col: "#f87171", fix: true },
+        { t: "불편", n: "1", col: "#fbbf24", fix: true },
+        { t: "새 요청", n: "2", col: "#6b7280", fix: false },
+      ].map((b, k) => (
         <g key={b.t}>
-          <rect x={b.x} y="90" width="72" height="34" rx="8" fill={b.col} fillOpacity="0.15" stroke={b.col} strokeWidth="1.5" />
-          <text x={b.x + 36} y="112" textAnchor="middle" fontSize="12" fontWeight="800" fill={i === 2 ? "#9ca3af" : b.col}>{b.t}</text>
+          <rect x="158" y={24 + k * 34} width="78" height="26" rx="7" fill={b.col} fillOpacity="0.15" stroke={b.col} strokeWidth="1.4" />
+          <text x="170" y={41 + k * 34} fontSize="10" fontWeight="800" fill={b.fix ? b.col : "#9ca3af"}>{b.t}</text>
+          <text x="226" y={41 + k * 34} textAnchor="end" fontSize="10" fontWeight="800" fill="#e5e7eb">{b.n}</text>
+          {b.fix ? (
+            <g><path d={`M240 ${37 + k * 34} H250`} stroke="#34d399" strokeWidth="1.6" /><text x="254" y={41 + k * 34} fontSize="9" fontWeight="800" fill="#34d399">지금 고침</text></g>
+          ) : (
+            <g><path d={`M240 ${37 + k * 34} H250`} stroke="#6b7280" strokeWidth="1.6" strokeDasharray="2 2" /><text x="254" y={41 + k * 34} fontSize="9" fill="#9ca3af">다음 버전</text></g>
+          )}
         </g>
       ))}
-      <path d="M210 96 L270 118" stroke="#9ca3af" strokeWidth="1.5" />
-      <text x="296" y="111" textAnchor="middle" fontSize="9" fill="#9ca3af">이번엔</text>
-      <text x="296" y="122" textAnchor="middle" fontSize="9" fill="#9ca3af">안 함</text>
     </g>,
-    // 4 출시
+    // 4 출시 — 내 컴퓨터 → git push → 누구나 여는 주소
     <g key="4">
-      <rect x="28" y="40" width="170" height="86" rx="10" fill={BG} stroke={c} strokeWidth="1.6" />
-      <path d="M28 60 H198" stroke={c} strokeOpacity="0.5" />
-      <rect x="40" y="46" width="146" height="9" rx="4.5" fill={c} fillOpacity="0.15" />
-      <text x="46" y="53.5" fontSize="7.5" fill="#d1fae5">🔒 vocafit.vercel.app</text>
-      <rect x="44" y="72" width="60" height="8" rx="4" fill="#f9fafb" fillOpacity="0.8" />
-      <rect x="44" y="86" width="96" height="5" rx="2.5" fill="#9ca3af" fillOpacity="0.6" />
-      <rect x="44" y="102" width="44" height="14" rx="7" fill={c} />
-      <path d="M204 84 Q232 80 252 58" fill="none" stroke={c} strokeDasharray="3 5" strokeOpacity="0.7">
-        <animate attributeName="stroke-dashoffset" from="16" to="0" dur="0.8s" repeatCount="indefinite" />
-      </path>
-      <g>
-        <animateTransform attributeName="transform" type="translate" values="0 4;0 -4;0 4" dur="2.2s" repeatCount="indefinite" />
-        <g transform="rotate(40 268 44)">
-          <path d="M268 18 c12 8 16 22 14 36 h-28 c-2 -14 2 -28 14 -36z" fill={BG} stroke="#f5f3ff" strokeWidth="2" />
-          <circle cx="268" cy="38" r="5" fill={c} />
-          <path d="M254 48 l-8 10 h10 M282 48 l8 10 h-10" fill="none" stroke="#f5f3ff" strokeWidth="2" strokeLinejoin="round" />
-          <path d="M262 56 l6 14 l6 -14" fill="#fbbf24" stroke="#fb923c" strokeWidth="1.5">
-            <animate attributeName="opacity" values="1;0.4;1" dur="0.4s" repeatCount="indefinite" />
-          </path>
+      <text x="44" y="16" textAnchor="middle" fontSize="9" fontWeight="700" fill="#9ca3af">내 컴퓨터에서만</text>
+      <rect x="10" y="28" width="68" height="46" rx="5" fill={BG} stroke="#6b7280" strokeWidth="1.4" />
+      <text x="44" y="55" textAnchor="middle" fontSize="8" fontFamily="monospace" fill="#9ca3af">localhost</text>
+      <path d="M32 82 h24 M44 74 v8" stroke="#6b7280" strokeWidth="1.4" />
+      <rect x="86" y="44" width="62" height="18" rx="9" fill={c} fillOpacity="0.15" stroke={c} />
+      <text x="117" y="56.5" textAnchor="middle" fontSize="8.5" fontFamily="monospace" fontWeight="700" fill={c}>git push</text>
+      <circle r="3.5" fill={c}><animateMotion dur="1.6s" repeatCount="indefinite" path="M80 53 H180" /></circle>
+      <text x="236" y="16" textAnchor="middle" fontSize="9" fontWeight="800" fill={c}>누구나 여는 주소</text>
+      <rect x="156" y="24" width="158" height="68" rx="8" fill={BG} stroke={c} strokeWidth="1.6" />
+      <rect x="164" y="31" width="142" height="12" rx="6" fill={c} fillOpacity="0.15" />
+      <text x="172" y="40" fontSize="8" fill="#d1fae5">🔒 vocafit.vercel.app</text>
+      <rect x="166" y="52" width="58" height="7" rx="3.5" fill="#f9fafb" fillOpacity="0.8" />
+      <rect x="166" y="66" width="90" height="5" rx="2.5" fill="#9ca3af" fillOpacity="0.5" />
+      <rect x="166" y="77" width="38" height="9" rx="4.5" fill={c} />
+      {[0, 1, 2, 3, 4].map((k) => (
+        <g key={k} transform={`translate(${170 + k * 30} 108)`}>
+          <circle cx="0" cy="0" r="5" fill="#e5e7eb" fillOpacity="0.8" />
+          <path d="M-8 14 q8 -10 16 0" fill="#e5e7eb" fillOpacity="0.5" />
+          <path d={`M0 -6 V-14`} stroke={c} strokeDasharray="2 2" strokeOpacity="0.6" />
         </g>
-      </g>
-    </g>,
-    // 5 알리기
-    <g key="5">
-      <rect x="124" y="10" width="68" height="118" rx="12" fill="#18181b" stroke="#3f3f46" strokeWidth="2" />
-      <rect x="129" y="15" width="58" height="108" rx="8" fill={c} fillOpacity="0.16" />
-      <circle cx="158" cy="64" r="16" fill={c} />
-      <path d="M153 55 l14 9 l-14 9z" fill={BG} />
-      <rect x="136" y="100" width="44" height="12" rx="3" fill="#000" fillOpacity="0.5" />
-      <rect x="141" y="104" width="34" height="4" rx="2" fill="#fff" />
-      {[
-        { x: 222, y: 96, d: 0 },
-        { x: 250, y: 104, d: 0.6 },
-        { x: 234, y: 110, d: 1.2 },
-      ].map((h) => (
-        <path key={h.d} d={`M${h.x} ${h.y} c-7 -8 -14 2 0 11 c14 -9 7 -19 0 -11z`} fill="#f472b6">
-          <animateTransform attributeName="transform" type="translate" values="0 0;8 -70" dur="2.4s" begin={`${h.d}s`} repeatCount="indefinite" />
-          <animate attributeName="opacity" values="0;1;0" dur="2.4s" begin={`${h.d}s`} repeatCount="indefinite" />
-        </path>
       ))}
-      <g fill="none" stroke="#e5e7eb" strokeWidth="1.6">
-        <path d="M36 64 c14 -18 42 -18 56 0 c-14 18 -42 18 -56 0z" />
-        <circle cx="64" cy="64" r="7" fill={c} stroke="none" />
-      </g>
-      <text x="64" y="100" textAnchor="middle" fontSize="13" fontWeight="800" fill="#f9fafb">조회수 ↑</text>
-      <text x="252" y="126" textAnchor="middle" fontSize="11" fontWeight="700" fill="#f9a8d4">공감 · 클릭</text>
     </g>,
-    // 6 개선
+    // 5 알리기 — 20초 숏폼 → 조회 → 클릭 → 가입
+    <g key="5">
+      <rect x="14" y="10" width="62" height="114" rx="11" fill="#18181b" stroke="#3f3f46" strokeWidth="2" />
+      <rect x="19" y="15" width="52" height="104" rx="7" fill={c} fillOpacity="0.15" />
+      <text x="45" y="40" textAnchor="middle" fontSize="8.5" fontWeight="900" fill="#f9fafb">단어 3일 뒤</text>
+      <text x="45" y="52" textAnchor="middle" fontSize="8.5" fontWeight="900" fill={c}>다 까먹지?</text>
+      <circle cx="45" cy="76" r="11" fill={c} />
+      <path d="M41 70 l10 6 l-10 6z" fill={BG} />
+      <rect x="23" y="100" width="44" height="4" rx="2" fill="#ffffff30" />
+      <rect x="23" y="100" width="44" height="4" rx="2" fill="#fff"><animate attributeName="width" values="0;44" dur="3s" repeatCount="indefinite" /></rect>
+      <text x="45" y="114" textAnchor="middle" fontSize="7.5" fill="#d1d5db">0:20</text>
+      {[
+        { t: "조회", n: "1,200", w: 150 },
+        { t: "클릭", n: "96", w: 100 },
+        { t: "가입", n: "31", w: 56 },
+      ].map((f, k) => (
+        <g key={f.t}>
+          <rect x={92 + (150 - f.w) / 2} y={22 + k * 34} width={f.w} height="24" rx="6" fill={c} fillOpacity={0.2 + k * 0.3} stroke={c} />
+          <text x="167" y={38 + k * 34} textAnchor="middle" fontSize="10" fontWeight="800" fill={k === 2 ? BG : "#f9fafb"}>{f.t} {f.n}</text>
+        </g>
+      ))}
+      <text x="282" y="50" textAnchor="middle" fontSize="9" fontWeight="800" fill="#9ca3af">전환율</text>
+      <text x="282" y="72" textAnchor="middle" fontSize="20" fontWeight="900" fill={c}>2.6%</text>
+      <path d="M268 84 l14 -8 l14 8" fill="none" stroke="#34d399" strokeWidth="2" strokeLinecap="round" />
+    </g>,
+    // 6 개선 — 숫자 확인 → 다음 한 수 → 레시피로 저장
     <g key="6">
-      <path d="M30 124 H170 M30 124 V24" stroke="#6b7280" strokeWidth="1.5" />
-      {[30, 44, 40, 66, 84].map((h, k) => (
-        <rect key={k} x={42 + k * 26} y={124 - h} width="16" height={h} rx="3" fill={k === 4 ? c : "#9ca3af"} fillOpacity={k === 4 ? 1 : 0.4}>
+      <text x="64" y="16" textAnchor="middle" fontSize="9" fontWeight="700" fill="#9ca3af">① 숫자 보기</text>
+      <path d="M14 108 H118 M14 108 V26" stroke="#6b7280" strokeWidth="1.3" />
+      {[24, 30, 18, 46, 70].map((h, k) => (
+        <rect key={k} x={22 + k * 19} y={108 - h} width="13" height={h} rx="2" fill={k === 4 ? c : "#9ca3af"} fillOpacity={k === 4 ? 1 : 0.4}>
           <animate attributeName="height" values={`0;${h}`} dur="0.6s" begin={`${k * 0.15}s`} fill="freeze" />
-          <animate attributeName="y" values={`124;${124 - h}`} dur="0.6s" begin={`${k * 0.15}s`} fill="freeze" />
+          <animate attributeName="y" values={`108;${108 - h}`} dur="0.6s" begin={`${k * 0.15}s`} fill="freeze" />
         </rect>
       ))}
-      <path d="M46 88 L76 74 L102 78 L128 52 L156 32" fill="none" stroke="#f5f3ff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M146 32 h10 v10" fill="none" stroke="#f5f3ff" strokeWidth="2" strokeLinecap="round" />
-      <path d="M182 74 H206" stroke={c} strokeWidth="1.8" /><path d="M202 69 l6 5 l-6 5" fill="none" stroke={c} strokeWidth="1.8" />
-      <path d="M218 22 h52 l16 16 v88 h-68z" fill={BG} stroke={c} strokeWidth="1.8" />
-      <path d="M270 22 v16 h16" fill="none" stroke={c} strokeWidth="1.8" />
-      <text x="252" y="56" textAnchor="middle" fontSize="10" fontWeight="800" fill={c}>레시피 v1</text>
-      {[0, 1, 2].map((k) => (
-        <g key={k}>
-          <path d={`M228 ${72 + k * 16} l3 3 l5 -6`} fill="none" stroke="#34d399" strokeWidth="1.8" strokeLinecap="round" />
-          <rect x="242" y={69 + k * 16} width={[34, 26, 30][k]} height="5" rx="2.5" fill="#d1d5db" fillOpacity="0.6" />
+      <text x="66" y="122" textAnchor="middle" fontSize="8" fill="#9ca3af">주차별 재방문</text>
+      <text x="170" y="16" textAnchor="middle" fontSize="9" fontWeight="700" fill="#9ca3af">② 다음 한 수</text>
+      <rect x="128" y="40" width="84" height="40" rx="8" fill={c} fillOpacity="0.15" stroke={c} />
+      <text x="170" y="57" textAnchor="middle" fontSize="9" fontWeight="800" fill="#f9fafb">3일차 알림 추가</text>
+      <text x="170" y="71" textAnchor="middle" fontSize="8.5" fill="#34d399">재방문 ↑ 40%</text>
+      <path d="M214 60 H224" stroke={c} strokeWidth="1.6" /><path d="M220 55 l5 5 l-5 5" fill="none" stroke={c} strokeWidth="1.6" />
+      <text x="270" y="16" textAnchor="middle" fontSize="9" fontWeight="700" fill="#9ca3af">③ 레시피 저장</text>
+      <path d="M230 24 h60 l14 14 v86 h-74z" fill={BG} stroke={c} strokeWidth="1.6" />
+      <path d="M290 24 v14 h14" fill="none" stroke={c} strokeWidth="1.6" />
+      <text x="262" y="44" textAnchor="middle" fontSize="9.5" fontWeight="900" fill={c}>레시피 v2</text>
+      {["피드백 분류", "숏폼 훅 A/B", "3일차 알림"].map((t, k) => (
+        <g key={t}>
+          <path d={`M236 ${60 + k * 18} l3 3 l5 -6`} fill="none" stroke="#34d399" strokeWidth="1.6" strokeLinecap="round" />
+          <text x="248" y={64 + k * 18} fontSize="8" fill="#e5e7eb">{t}</text>
         </g>
       ))}
     </g>,
