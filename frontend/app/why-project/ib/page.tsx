@@ -3,7 +3,7 @@ import { AlertTriangle, ArrowRight, Check, ChevronDown, MapPin, Mic, Quote, X } 
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { Highlight as H } from "../components/Highlight"
-import { CompareLists, CtaBlock, Figure, PageHero, SectionHeader, Takeaway, WhyProjectTabs } from "../components/blocks"
+import { CompareLists, CtaBlock, Figure, PageHero, SectionHeader, Takeaway } from "../components/blocks"
 import { ibContent } from "./content"
 import {
   IbAnswerBuildSvg, IbCommandLadderSvg, IbContinuumSvg, IbHexagonSvg, IbInquiryCycleSvg,
@@ -12,7 +12,7 @@ import {
 } from "./visuals"
 import { IbKoreaMapSvg } from "./korea-map"
 import { IbAdmissionRouteSvg, IbCertFunnelSvg } from "./story-visuals"
-import { CoreTrioSvg, ExamPapersSvg, IbSeminarSceneSvg, ScoreReportSvg } from "./mockups"
+import { CoreTrioSvg, ExamPapersSvg, ExamShiftSvg, JourneyPathSvg, IbSeminarSceneSvg, ScoreReportSvg } from "./mockups"
 
 export const metadata: Metadata = {
   title: "IB 학교 | 왜 프로젝트인가",
@@ -40,13 +40,13 @@ export default function IbPage() {
             <IbSeminarSceneSvg />
           </div>
         </PageHero>
-        <WhyProjectTabs current="/why-project/ib" />
 
         {/* 01 What */}
         <section id={what.id} className="scroll-mt-32 border-y border-white/5 bg-white/[0.015] py-24">
           <div className="mx-auto max-w-6xl px-4">
             <SectionHeader {...what} />
             <CompareLists before={what.before} after={what.after} />
+            <Figure caption="OMR 한 장에서 ==네 가지 산출물==로 — 평가가 바뀌면 공부하는 방식이 바뀐다"><ExamShiftSvg /></Figure>
             <Figure caption="PYP · MYP · DP — 초등부터 고등까지 ==하나로 이어지는 탐구 벨트=="><IbContinuumSvg /></Figure>
             <h3 className="mb-6 mt-4 text-center text-xl font-bold text-white">고등학교 2년, DP는 이렇게 생겼습니다</h3>
             <Figure caption="6개 과목군이 코어를 둘러싼 구조 — ==HL 3과목의 조합==이 전공 방향을 말해 준다"><IbHexagonSvg groups={dp.groups} /></Figure>
@@ -291,6 +291,7 @@ export default function IbPage() {
               <p className="mt-2 text-sm text-gray-400 break-keep">{practice.journey.profile}</p>
               <p className="mt-1 text-xs text-gray-600 break-keep">{practice.journey.disclaimer}</p>
             </div>
+            <Figure caption="해변 쓰레기라는 ==질문 하나==가 TOK · IA · CAS · EE를 거쳐 ==입시의 이야기==가 된다"><JourneyPathSvg steps={practice.journey.steps} /></Figure>
             <ol className="relative mb-8 space-y-4 border-l border-white/10 pl-6 md:ml-4">
               {practice.journey.steps.map((st) => (
                 <li key={st.title} className="relative">

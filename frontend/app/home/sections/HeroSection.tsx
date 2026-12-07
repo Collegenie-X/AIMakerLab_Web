@@ -58,32 +58,29 @@ export function HeroSection({ text }: HeroSectionProps) {
       <div className="ai-grid-bg pointer-events-none absolute inset-0 opacity-30" />
       <div className="star-field pointer-events-none absolute inset-0" />
 
-      <div className="container relative mx-auto px-4 pb-20 pt-14 md:pt-16">
+      <div className="container relative mx-auto px-4 pb-20 pt-10 md:pt-12">
         <div className="mx-auto max-w-5xl text-center">
-          <div className="hero-slide-up mb-6 inline-flex items-center gap-2 rounded-full border border-violet-400/30 bg-violet-500/10 px-4 py-1.5 font-mono text-xs tracking-wide text-violet-300 md:text-sm">
+          <div className="hero-slide-up mb-6 inline-flex items-center gap-2 rounded-full border border-violet-400/30 bg-violet-500/10 px-4 py-1.5 font-mono text-xs tracking-wide text-violet-300 md:text-sm" style={{ animationDelay: "0.05s" }}>
             <span className="ai-blink h-1.5 w-1.5 rounded-full bg-violet-400" />
             {text.badge}
           </div>
+        </div>
 
-          <h1
-            className="hero-slide-up mb-5 break-keep text-[2rem] font-extrabold leading-tight text-white sm:text-4xl md:text-5xl xl:text-6xl"
-            style={{ animationDelay: "0.1s" }}
-          >
-            <Hl text={text.titleTop} />
-            <br />
-            <span className="ai-gradient-text">{text.titleBottom}</span>
-          </h1>
+        <div className="hero-slide-up mx-auto max-w-5xl" style={{ animationDelay: "0.1s" }}>
+          <HomeHeroScene className="mx-auto h-auto w-full" />
+        </div>
 
+        <div className="mx-auto mt-10 max-w-5xl text-center">
           <p
             className="hero-slide-up mx-auto mb-7 max-w-2xl break-keep text-base leading-relaxed text-white/60 md:text-lg"
-            style={{ animationDelay: "0.2s" }}
+            style={{ animationDelay: "0.3s" }}
           >
             <Hl text={text.subtitle} />
           </p>
 
           <div
             className="hero-slide-up mb-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center"
-            style={{ animationDelay: "0.3s" }}
+            style={{ animationDelay: "0.4s" }}
           >
             <Button
               size="lg"
@@ -101,11 +98,7 @@ export function HeroSection({ text }: HeroSectionProps) {
           </div>
         </div>
 
-        <div className="hero-slide-up mx-auto max-w-5xl" style={{ animationDelay: "0.45s" }}>
-          <HomeHeroScene className="mx-auto h-auto w-full" />
-        </div>
-
-        <div className="hero-slide-up mt-10" style={{ animationDelay: "0.6s" }}>
+        <div className="hero-slide-up mt-10" style={{ animationDelay: "0.55s" }}>
           <Contrast contrast={text.contrast} />
         </div>
       </div>

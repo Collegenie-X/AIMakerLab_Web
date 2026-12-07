@@ -10,6 +10,115 @@ type Lens = MinervaContent["lenses"]["items"][number]
 type Case = MinervaContent["cases"]["items"][number]
 type City = MinervaContent["cities"]["list"][number]
 
+const strip = (t: string) => t.replace(/==/g, "")
+function wrap(t: string, n: number, max = 3) {
+  const words = strip(t).split(" ")
+  const lines: string[] = []
+  let cur = ""
+  for (const w of words) {
+    if ((cur + " " + w).trim().length > n && cur) { lines.push(cur); cur = w } else cur = (cur + " " + w).trim()
+  }
+  if (cur) lines.push(cur)
+  if (lines.length > max) { lines.length = max; lines[max - 1] = lines[max - 1].slice(0, n - 1) + "…" }
+  return lines
+}
+
+function StepTitle({ n, t, color }: { n: string; t: string; color: string }) {
+  return (
+    <div className="mb-3 flex items-center gap-2">
+      <span className="flex h-6 w-6 items-center justify-center rounded-full text-xs font-black text-gray-950" style={{ background: color }}>{n}</span>
+      <span className="text-sm font-bold text-white">{t}</span>
+      <span className="h-px flex-1" style={{ background: `${color}33` }} />
+    </div>
+  )
+}
+
+/** 케이스 해부 흐름도: 사건 → 질문 → 6렌즈 해부 → 대안 */
+function CaseFlowSvg({ c, lenses }: { c: Case; lenses: Lens[] }) {
+  const hub = { x: 520, y: 170 }
+  const R = 108
+  const stages = [
+    { x: 20, t: "STEP 1 · 사건", col: "#94a3b8" },
+    { x: 220, t: "STEP 2 · 질문", col: "#e879f9" },
+    { x: 405, t: "STEP 3 · 6렌즈 해부", col: "#a78bfa" },
+    { x: 690, t: "STEP 4 · 대안", col: "#34d399" },
+  ]
+  return (
+    <svg viewBox="0 0 900 340" className="h-auto w-full" role="img" aria-label={`${c.company} 케이스를 사건, 질문, 6개 렌즈 해부, 대안 4단계로 분석한 흐름도`}>
+      <defs>
+        <pattern id="cf-grid" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" fill="none" stroke="#fff" strokeOpacity="0.04" /></pattern>
+        <marker id="cf-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6b7280" /></marker>
+        <radialGradient id="cf-hub"><stop offset="0" stopColor="#a78bfa" stopOpacity="0.35" /><stop offset="1" stopColor="#a78bfa" stopOpacity="0" /></radialGradient>
+        <filter id="cf-blur"><feGaussianBlur stdDeviation="3" /></filter>
+      </defs>
+      <rect width="900" height="340" rx="16" fill="url(#cf-grid)" />
+      {stages.map((s) => (
+        <text key={s.t} x={s.x} y="26" fontSize="11" fontWeight="800" fill={s.col} letterSpacing="0.5">{s.t}</text>
+      ))}
+
+      {/* 1 사건 */}
+      <g>
+        <rect x="20" y="44" width="170" height="250" rx="12" fill="#0b0f19" stroke="#94a3b8" strokeOpacity="0.4" />
+        <text x="36" y="70" fontSize="11" fill="#9ca3af">{c.company} · {c.year}</text>
+        {wrap(c.title, 12, 2).map((l, i) => <text key={i} x="36" y={92 + i * 18} fontSize="14" fontWeight="800" fill="#fff">{l}</text>)}
+        <path d="M36 134H174" stroke="#fff" strokeOpacity="0.08" />
+        {wrap(c.summary, 15, 6).map((l, i) => <text key={i} x="36" y={154 + i * 17} fontSize="10.5" fill="#cbd5e1">{l}</text>)}
+        <rect x="36" y="262" width="138" height="20" rx="10" fill="#ef4444" fillOpacity="0.15" />
+        <text x="105" y="276" textAnchor="middle" fontSize="10" fontWeight="700" fill="#fca5a5">⚠ 기술은 완벽했지만 실패</text>
+      </g>
+      <path d="M194 170H214" stroke="#6b7280" strokeWidth="1.5" markerEnd="url(#cf-arr)" />
+
+      {/* 2 질문 */}
+      <g>
+        <rect x="220" y="104" width="160" height="132" rx="12" fill="#e879f9" fillOpacity="0.08" stroke="#e879f9" strokeOpacity="0.5" />
+        <text x="236" y="132" fontSize="20" fontWeight="900" fill="#e879f9">Q.</text>
+        {wrap(c.question, 12, 4).map((l, i) => <text key={i} x="236" y={156 + i * 18} fontSize="12" fontWeight="700" fill="#f5d0fe">{l}</text>)}
+      </g>
+      <path d="M384 170H408" stroke="#6b7280" strokeWidth="1.5" markerEnd="url(#cf-arr)" />
+
+      {/* 3 렌즈 허브 */}
+      <circle cx={hub.x} cy={hub.y} r="70" fill="url(#cf-hub)" />
+      <circle cx={hub.x} cy={hub.y} r={R} fill="none" stroke="#a78bfa" strokeOpacity="0.15" strokeDasharray="3 5">
+        <animateTransform attributeName="transform" type="rotate" from={`0 ${hub.x} ${hub.y}`} to={`360 ${hub.x} ${hub.y}`} dur="40s" repeatCount="indefinite" />
+      </circle>
+      {lenses.map((l, i) => {
+        const a = (-90 + i * 60) * (Math.PI / 180)
+        const x = hub.x + R * Math.cos(a)
+        const y = hub.y + R * Math.sin(a)
+        return (
+          <g key={l.key}>
+            <path d={`M${hub.x} ${hub.y}L${x} ${y}`} stroke={l.color} strokeOpacity="0.5" strokeDasharray="3 4">
+              <animate attributeName="stroke-dashoffset" from="14" to="0" dur="1s" repeatCount="indefinite" />
+            </path>
+            <circle cx={x} cy={y} r="24" fill={l.color} fillOpacity="0.35" filter="url(#cf-blur)" />
+            <circle cx={x} cy={y} r="22" fill="#0b0f19" stroke={l.color} strokeWidth="1.5" />
+            <text x={x} y={y - 2} textAnchor="middle" fontSize="9" fontWeight="800" fill={l.color}>{l.no}</text>
+            <text x={x} y={y + 10} textAnchor="middle" fontSize="10" fontWeight="700" fill="#fff">{l.title}</text>
+          </g>
+        )
+      })}
+      <circle cx={hub.x} cy={hub.y} r="34" fill="#0b0f19" stroke="#a78bfa" strokeWidth="2" />
+      <text x={hub.x} y={hub.y - 3} textAnchor="middle" fontSize="11" fontWeight="800" fill="#fff">{c.company}</text>
+      <text x={hub.x} y={hub.y + 12} textAnchor="middle" fontSize="9" fill="#c4b5fd">원인 해부</text>
+      <path d="M642 170H684" stroke="#6b7280" strokeWidth="1.5" markerEnd="url(#cf-arr)" />
+
+      {/* 4 대안 */}
+      <g>
+        <rect x="690" y="44" width="190" height="250" rx="12" fill="#34d399" fillOpacity="0.07" stroke="#34d399" strokeOpacity="0.5" />
+        <text x="706" y="72" fontSize="12" fontWeight="800" fill="#34d399">💡 우리라면 이렇게</text>
+        {wrap(c.answer, 15, 6).map((l, i) => <text key={i} x="706" y={98 + i * 18} fontSize="11.5" fill="#d1fae5">{l}</text>)}
+        {["작게 검증", "멈춤 기준", "다시 정의"].map((t, i) => (
+          <g key={t}>
+            <rect x="706" y={216 + i * 24} width="158" height="18" rx="9" fill="#34d399" fillOpacity="0.12" />
+            <text x="716" y={229 + i * 24} fontSize="10" fontWeight="700" fill="#6ee7b7">{["①", "②", "③"][i]} {t}</text>
+          </g>
+        ))}
+      </g>
+      <text x="450" y="326" textAnchor="middle" fontSize="10.5" fill="#6b7280">사건을 바로 판단하지 않고 → 질문을 뒤집고 → 6개 렌즈로 쪼갠 뒤 → 대안을 냅니다</text>
+    </svg>
+  )
+}
+
 /** 실제 기업 케이스 × 6개 렌즈 */
 export function CaseExplorer({ cases, lenses }: { cases: Case[]; lenses: Lens[] }) {
   const [active, setActive] = useState(cases[0].key)
@@ -37,12 +146,18 @@ export function CaseExplorer({ cases, lenses }: { cases: Case[]; lenses: Lens[] 
       </div>
 
       <div role="tabpanel" className="rounded-3xl border border-white/10 bg-white/[0.02] p-6 md:p-8">
+        <div className="-mx-2 mb-8 overflow-x-auto px-2 [scrollbar-width:none]">
+          <div className="min-w-[760px]"><CaseFlowSvg c={c} lenses={lenses} /></div>
+        </div>
+        <StepTitle n="1" color="#94a3b8" t="사건 — 무슨 일이 있었나" />
         <div className="mb-6 grid gap-4 md:grid-cols-[1fr_auto] md:items-start">
           <p className="text-sm leading-relaxed text-gray-400 break-keep"><H text={c.summary} /></p>
           <div className="rounded-xl border border-fuchsia-500/30 bg-fuchsia-500/[0.07] px-4 py-3 text-sm font-semibold text-fuchsia-200 break-keep md:max-w-xs">
+            <div className="mb-1 text-[11px] font-bold tracking-widest text-fuchsia-400">STEP 2 · 질문 뒤집기</div>
             Q. {c.question}
           </div>
         </div>
+        <StepTitle n="3" color="#a78bfa" t="해부 — 6개 렌즈로 원인 찾기" />
         <div className="mb-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {lenses.map((l) => (
             <div key={l.key} className="rounded-2xl border bg-gray-950/70 p-5" style={{ borderColor: `${l.color}44` }}>
@@ -56,6 +171,7 @@ export function CaseExplorer({ cases, lenses }: { cases: Case[]; lenses: Lens[] 
             </div>
           ))}
         </div>
+        <StepTitle n="4" color="#34d399" t="대안 — 우리라면 어떻게 했을까" />
         <div className="flex gap-3 rounded-2xl border border-emerald-500/30 bg-emerald-500/[0.06] p-5">
           <Lightbulb className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" />
           <div>

@@ -385,58 +385,87 @@ export function IbScoreCompareSvg() {
   )
 }
 
-/** 06 · 표선고 — 수능 없이 대학까지 */
+/** 06 · 표선고 — 수능 없이 대학까지: 학생부 길은 9월에 출발, IB 점수 길은 1월에야 도착 */
 export function IbPyoseonPathwaySvg() {
-  const tl = [
-    { x: 60, t: "중3 12월", s: "내신 100% 입학", c: "#9ca3af" },
-    { x: 180, t: "고1", s: "Pre-DP 적응", c: "#38bdf8" },
-    { x: 300, t: "고2 · DP1", s: "EE·CAS 시작", c: "#a78bfa" },
-    { x: 420, t: "고3 9월", s: "수시 원서", c: "#fbbf24" },
-    { x: 540, t: "고3 11월", s: "IB 외부평가", c: "#f472b6" },
-    { x: 660, t: "1월", s: "IB 점수 발표", c: "#34d399" },
-  ]
-  const flow = [
-    { x: 20, t: "IB 수업·평가", s: ["IA · EE · TOK · CAS", "학교 내신"], c: "#a78bfa" },
-    { x: 195, t: "학생부", s: ["세특에 탐구 과정", "질문→방법→수정"], c: "#38bdf8" },
-    { x: 370, t: "학생부종합", s: ["수능 최저 없음", "+ 면접"], c: "#34d399", strong: true },
-    { x: 545, t: "합격", s: ["서울대 · 연고대", "KAIST · UNIST"], c: "#fbbf24" },
-  ]
+  const months = ["중3 12월", "고1", "고2 · DP1", "고3 9월", "고3 11월", "1월"]
+  const mx = (i: number) => 90 + i * 112
+  const A = "#34d399"
+  const B = "#a78bfa"
+  const Y = "#fbbf24"
   return (
-    <svg viewBox="0 0 720 340" className="h-auto w-full" style={font} role="img" aria-label="표선고 입학부터 수시 원서, IB 외부평가, 학생부종합전형 합격까지의 경로">
+    <svg viewBox="0 0 720 380" className="h-auto w-full" style={font} role="img" aria-label="학생부 길은 고3 9월 수시 원서로 학생부종합전형 합격까지 가고, 수능 길은 막혀 있으며, IB 점수 길은 이듬해 1월에야 도착해 해외 대학 지원에 쓰인다">
       <defs>
-        <linearGradient id="pw-line" gradientUnits="userSpaceOnUse" x1="60" y1="0" x2="660" y2="0">
-          <stop offset="0" stopColor="#38bdf8" />
-          <stop offset="1" stopColor="#34d399" />
+        <filter id="pw-glow"><feGaussianBlur stdDeviation="18" /></filter>
+        <linearGradient id="pw-road" x1="0" x2="1">
+          <stop offset="0" stopColor="#38bdf8" /><stop offset="1" stopColor={A} />
         </linearGradient>
       </defs>
-      <path d="M60 70 H660" stroke="url(#pw-line)" strokeWidth="3" strokeDasharray="6 8">
-        <animate attributeName="stroke-dashoffset" from="140" to="0" dur="4s" repeatCount="indefinite" />
-      </path>
-      <circle r="4" fill="#f5f3ff">
-        <animateMotion dur="4s" repeatCount="indefinite" path="M60 70 H660" />
-      </circle>
-      {tl.map((p) => (
-        <g key={p.t}>
-          <circle cx={p.x} cy="70" r="10" fill={card} stroke={p.c} strokeWidth="3" />
-          <text x={p.x} y="42" textAnchor="middle" fontSize="13" fontWeight="800" fill={p.c}>{p.t}</text>
-          <text x={p.x} y="102" textAnchor="middle" fontSize="12" fill="#d1d5db">{p.s}</text>
-        </g>
-      ))}
-      <rect x="360" y="114" width="120" height="24" rx="12" fill="#fbbf24" fillOpacity="0.15" stroke="#fbbf24" strokeOpacity="0.5" />
-      <text x="420" y="131" textAnchor="middle" fontSize="12" fontWeight="800" fill="#fde68a">IB 점수 아직 없음</text>
+      <ellipse cx="380" cy="130" rx="240" ry="60" fill={A} opacity="0.1" filter="url(#pw-glow)" />
 
-      {flow.map((f, i) => (
-        <g key={f.t}>
-          <rect x={f.x} y="180" width="155" height="120" rx="16" fill={f.strong ? f.c : card} fillOpacity={f.strong ? 0.18 : 1} stroke={f.c} strokeWidth={f.strong ? 2.5 : 1.5} />
-          <text x={f.x + 77} y="216" textAnchor="middle" fontSize="15" fontWeight="800" fill={f.c}>{f.t}</text>
-          {f.s.map((line, j) => (
-            <text key={line} x={f.x + 77} y={246 + j * 22} textAnchor="middle" fontSize="12" fill="#e5e7eb">{line}</text>
-          ))}
-          {i < flow.length - 1 && (
-            <path d={`M${f.x + 160} 240 h12 m-6 -6 l6 6 l-6 6`} fill="none" stroke="#9ca3af" strokeWidth="2" strokeLinecap="round" />
-          )}
+      {/* calendar ruler */}
+      <path d="M70 40 H690" stroke="#374151" strokeWidth="1.5" />
+      {months.map((m, i) => (
+        <g key={m}>
+          <path d={`M${mx(i)} 34 v12`} stroke={i === 3 ? Y : "#4b5563"} strokeWidth="2" />
+          <text x={mx(i)} y="24" textAnchor="middle" fontSize="11.5" fontWeight="700" fill={i === 3 ? Y : "#9ca3af"}>{m}</text>
         </g>
       ))}
+      <path d={`M${mx(3)} 46 V330`} stroke={Y} strokeWidth="1.5" strokeDasharray="4 6" opacity="0.7" />
+      <rect x={mx(3) - 58} y="334" width="116" height="24" rx="12" fill={Y} fillOpacity="0.15" stroke={Y} strokeOpacity="0.5" />
+      <text x={mx(3)} y="351" textAnchor="middle" fontSize="11.5" fontWeight="800" fill="#fde68a">원서 마감 = 이 선</text>
+
+      {/* lane labels */}
+      {[{ y: 120, t: "학생부 길", c: A }, { y: 200, t: "수능 길", c: "#6b7280" }, { y: 280, t: "IB 점수 길", c: B }].map((l) => (
+        <text key={l.t} x="14" y={l.y + 4} fontSize="12" fontWeight="800" fill={l.c}>{l.t}</text>
+      ))}
+
+      {/* lane 1 — 학생부 → 원서 → 합격 */}
+      <path d={`M${mx(0)} 120 H${mx(3)} Q${mx(3) + 50} 120 ${mx(3) + 60} 100 L${mx(5) - 30} 100`} fill="none" stroke="url(#pw-road)" strokeWidth="6" strokeLinecap="round" />
+      <circle r="5" fill="#ecfdf5"><animateMotion dur="5s" repeatCount="indefinite" path={`M${mx(0)} 120 H${mx(3)} Q${mx(3) + 50} 120 ${mx(3) + 60} 100 L${mx(5) - 30} 100`} /></circle>
+      {[{ i: 0, t: "내신 입학" }, { i: 1, t: "세특 탐구" }, { i: 2, t: "EE · CAS" }].map((p) => (
+        <g key={p.t}>
+          <rect x={mx(p.i) - 14} y="98" width="28" height="22" rx="3" fill="#f8fafc" />
+          {[0, 1, 2].map((k) => <rect key={k} x={mx(p.i) - 9} y={103 + k * 5} width={[18, 14, 16][k]} height="2.5" rx="1.2" fill={k === 0 ? A : "#cbd5e1"} />)}
+          <text x={mx(p.i)} y="146" textAnchor="middle" fontSize="11" fill="#d1d5db">{p.t}</text>
+        </g>
+      ))}
+      {/* envelope at 9월 */}
+      <g transform={`translate(${mx(3) - 18} 104)`}>
+        <rect width="36" height="26" rx="3" fill="#fef3c7" stroke={Y} strokeWidth="1.5" />
+        <path d="M0 2 L18 15 L36 2" fill="none" stroke={Y} strokeWidth="1.5" />
+      </g>
+      <text x={mx(3)} y="152" textAnchor="middle" fontSize="11" fontWeight="700" fill="#fde68a">학종 원서</text>
+      {/* university gate */}
+      <g transform={`translate(${mx(5) - 30} 62)`}>
+        <path d="M0 22 L34 4 L68 22 Z" fill={A} />
+        {[6, 20, 34, 48, 62].map((x) => <rect key={x} x={x - 3} y="24" width="6" height="30" fill="#d1fae5" />)}
+        <rect x="-2" y="54" width="72" height="6" rx="2" fill={A} />
+      </g>
+      <text x={mx(5) + 4} y="140" textAnchor="middle" fontSize="12" fontWeight="800" fill={A}>합격</text>
+      <text x={mx(5) + 4} y="156" textAnchor="middle" fontSize="10.5" fill="#a7f3d0">수능 최저 없음 + 면접</text>
+
+      {/* lane 2 — 수능, blocked */}
+      <path d={`M${mx(0)} 200 H${mx(5)}`} stroke="#374151" strokeWidth="6" strokeLinecap="round" strokeDasharray="1 14" />
+      <g transform={`translate(${mx(2) + 56} 200)`}>
+        <rect x="-60" y="-16" width="120" height="32" rx="8" fill="#1f1f2b" stroke="#fb7185" strokeOpacity="0.6" />
+        {[-44, -20, 4, 28].map((x) => <path key={x} d={`M${x} 16 l16 -32`} stroke="#fb7185" strokeWidth="6" opacity="0.35" />)}
+        <text y="5" textAnchor="middle" fontSize="13" fontWeight="800" fill="#fda4af">수능 준비 없음</text>
+      </g>
+
+      {/* lane 3 — IB 점수: 시험은 11월, 점수는 1월 */}
+      <path d={`M${mx(2)} 280 H${mx(5)}`} fill="none" stroke={B} strokeWidth="6" strokeLinecap="round" opacity="0.8" />
+      <path d={`M${mx(0)} 280 H${mx(2)}`} fill="none" stroke={B} strokeWidth="2" strokeDasharray="3 7" opacity="0.6" />
+      <g transform={`translate(${mx(4)} 280)`}>
+        <circle r="18" fill="#12121c" stroke="#f472b6" strokeWidth="2" />
+        <path d="M-7 -10 h14 l-7 10 l7 10 h-14 l7 -10 z" fill="none" stroke="#f9a8d4" strokeWidth="2" strokeLinejoin="round" />
+      </g>
+      <text x={mx(4)} y="316" textAnchor="middle" fontSize="11" fill="#f9a8d4">외부평가 · 기다림</text>
+      <g transform={`translate(${mx(5)} 280)`}>
+        <circle r="20" fill={B} fillOpacity="0.2" stroke={B} strokeWidth="2" />
+        <text y="5" textAnchor="middle" fontSize="13" fontWeight="800" fill="#ede9fe">45</text>
+      </g>
+      <text x={mx(5)} y="316" textAnchor="middle" fontSize="11" fill="#c4b5fd">점수 도착 → 해외 대학</text>
+      <text x={mx(3) + 8} y="264" fontSize="11" fontWeight="700" fill="#fde68a">← 9월엔 IB 점수가 아직 없다</text>
     </svg>
   )
 }

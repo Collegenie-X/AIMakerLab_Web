@@ -8,16 +8,16 @@ import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import content from "./content.json"
 import { Highlight as H } from "./components/Highlight"
-import { CompareLists, Figure, SectionHeader, WhyProjectTabs } from "./components/blocks"
+import { CompareLists, Figure, SectionHeader } from "./components/blocks"
 import { StoryToc } from "./components/story"
 import { EssayFiveSvg } from "./components/essay-five"
 import { ActivityBridgeSvg } from "./components/activity-bridge"
 import {
-  ActivitiesFlowSvg, CareerLadderSvg, JobCreationSvg, CompeteVsCommandSvg, ConnectionGrowthSvg, ExperienceStairsSvg, ExamShiftSvg, GlobalCurriculumHubSvg,
-  IterationDepthSvg, KnowledgeToArgumentSvg, OecdCompassSvg,
-  ProjectIllustration, QuestionConnectCreateSvg, SetukRecordSvg, SkillShiftSvg,
+  CareerLadderSvg, JobCreationSvg, CompeteVsCommandSvg, ConnectionGrowthSvg, ExperienceStairsSvg, ExamShiftSvg, GlobalCurriculumHubSvg,
+  IterationDepthSvg, OecdCompassSvg,
+  ProjectIllustration, SetukRecordSvg, SkillShiftSvg,
 } from "./components/visuals"
-import { AgentTeamSceneSvg, FiveOutputsMockSvg, ProcessJourneySvg, WhyHeroSceneSvg } from "./components/scenes"
+import { ActivitiesStorySceneSvg, ActivityCardSceneSvg, AgentTeamSceneSvg, EssayReasonSceneSvg, FiveOutputsMockSvg, KnowledgeArgumentSceneSvg, JobPipelineSceneSvg, JobPointSceneSvg, JobWarningSceneSvg, QuestionConnectCreateSceneSvg, ProcessJourneySvg, WhyHeroSceneSvg } from "./components/scenes"
 
 export const metadata: Metadata = {
   title: "왜 프로젝트인가",
@@ -63,15 +63,13 @@ export default function WhyProjectPage() {
           </div>
         </section>
 
-        <WhyProjectTabs current="/why-project" />
-
         <StoryToc parts={parts} />
 
         {/* aiEra */}
         <section id={aiEra.id} className="scroll-mt-32 py-24">
           <div className="mx-auto max-w-6xl px-4">
             <SectionHeader {...aiEra} />
-            <Figure caption="==질문하고, 연결하고, 만든다== — AI 시대 공부의 세 단계"><QuestionConnectCreateSvg /></Figure>
+            <Figure caption="==질문하고, 연결하고, 만든다== — AI 시대 공부의 세 단계"><QuestionConnectCreateSceneSvg /></Figure>
             <CompareLists before={aiEra.before} after={aiEra.after} />
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {aiEra.pillars.map((p) => {
@@ -146,8 +144,9 @@ export default function WhyProjectPage() {
             </div>
             <Figure caption={career.jobCreation.caption}><JobCreationSvg /></Figure>
             <div className="mb-8 grid gap-4 md:grid-cols-3">
-              {career.jobCreation.points.map((pt) => (
-                <div key={pt.title} className="rounded-2xl border border-amber-400/30 bg-amber-400/[0.04] p-6">
+              {career.jobCreation.points.map((pt, i) => (
+                <div key={pt.title} className="overflow-hidden rounded-2xl border border-amber-400/30 bg-amber-400/[0.04] p-6">
+                  <div className="-mx-2 -mt-2 mb-4 rounded-xl bg-gray-950/60 p-2"><JobPointSceneSvg i={i} /></div>
                   <h4 className="mb-2 font-bold text-amber-200">{pt.title}</h4>
                   <p className="text-sm leading-relaxed text-gray-400 break-keep"><H text={pt.desc} /></p>
                 </div>
@@ -155,8 +154,14 @@ export default function WhyProjectPage() {
             </div>
             <p className="mx-auto mb-14 max-w-3xl text-center text-xl font-bold leading-relaxed text-gray-200 md:text-2xl break-keep"><H text={career.jobCreation.conclusion} /></p>
             <div className="grid gap-4 md:grid-cols-2">
-              <div className="rounded-3xl border border-rose-500/30 bg-rose-500/[0.05] p-7 text-sm leading-relaxed text-gray-300 break-keep"><H text={career.warning} /></div>
-              <div className="rounded-3xl border border-emerald-500/30 bg-emerald-500/[0.05] p-7 text-sm leading-relaxed text-gray-300 break-keep"><H text={career.link} /></div>
+              <div className="rounded-3xl border border-rose-500/30 bg-rose-500/[0.05] p-7 text-sm leading-relaxed text-gray-300 break-keep">
+                <div className="mb-5"><JobWarningSceneSvg /></div>
+                <H text={career.warning} />
+              </div>
+              <div className="rounded-3xl border border-emerald-500/30 bg-emerald-500/[0.05] p-7 text-sm leading-relaxed text-gray-300 break-keep">
+                <div className="mb-5"><JobPipelineSceneSvg /></div>
+                <H text={career.link} />
+              </div>
             </div>
           </div>
         </section>
@@ -264,10 +269,11 @@ export default function WhyProjectPage() {
         <section id={essay.id} className="scroll-mt-32 py-24">
           <div className="mx-auto max-w-6xl px-4">
             <SectionHeader {...essay} />
-            <Figure caption="흩어진 지식이 ==연결되어 논증==이 된다"><KnowledgeToArgumentSvg /></Figure>
+            <Figure caption="흩어진 지식이 ==연결되어 논증==이 된다"><KnowledgeArgumentSceneSvg /></Figure>
             <div className="mb-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {essay.reasons.map((r, i) => (
                 <div key={r.title} className="rounded-2xl border border-white/10 bg-gray-950/60 p-6">
+                  <div className="-mx-2 -mt-2 mb-4 rounded-xl bg-white/[0.03] p-2"><EssayReasonSceneSvg i={i} /></div>
                   <div className="mb-3 text-sm font-bold text-violet-400">0{i + 1}</div>
                   <h3 className="mb-2 font-bold text-white">{r.title}</h3>
                   <p className="text-sm leading-relaxed text-gray-400 break-keep"><H text={r.desc} /></p>
@@ -300,10 +306,11 @@ export default function WhyProjectPage() {
         <section id={activities.id} className="scroll-mt-32 border-y border-white/5 bg-white/[0.015] py-24">
           <div className="mx-auto max-w-6xl px-4">
             <SectionHeader {...activities} />
-            <Figure caption="흩어진 경험이 ==하나의 탐구 스토리==로 엮여 고입 · 대입으로 이어진다"><ActivitiesFlowSvg /></Figure>
+            <Figure caption="흩어진 경험이 ==하나의 탐구 스토리==로 엮여 고입 · 대입으로 이어진다"><ActivitiesStorySceneSvg /></Figure>
             <div className="mb-10 grid gap-4 md:grid-cols-3">
-              {activities.items.map((a) => (
+              {activities.items.map((a, i) => (
                 <div key={a.title} className="rounded-2xl border bg-white/[0.02] p-6" style={{ borderColor: `${a.color}55` }}>
+                  <div className="-mx-2 -mt-2 mb-4"><ActivityCardSceneSvg i={i} /></div>
                   <h3 className="mb-3 text-lg font-bold" style={{ color: a.color }}>{a.title}</h3>
                   <p className="mb-4 text-sm leading-relaxed text-gray-300 break-keep"><H text={a.desc} /></p>
                   <div className="flex flex-wrap gap-2">

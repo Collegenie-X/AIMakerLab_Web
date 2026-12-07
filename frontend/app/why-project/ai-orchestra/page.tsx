@@ -3,13 +3,14 @@ import { ArrowRight, ArrowUpRight, Bot, Check, ChevronDown, Hand, NotebookPen, T
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { Highlight as H } from "../components/Highlight"
-import { CompareLists, CtaBlock, Figure, NumberedCards, PageHero, SectionHeader, Takeaway, WhyProjectTabs } from "../components/blocks"
+import { CompareLists, CtaBlock, Figure, NumberedCards, PageHero, SectionHeader, Takeaway } from "../components/blocks"
 import { orchestraContent } from "./content"
 import { tools } from "./tools"
 import { ToolChip, ToolIcon } from "./tool-ui"
 import { CycleSvg, ProcessMapSvg, RunToAgentSvg, ShortsStoryboardSvg } from "./visuals"
 import { CampaignPipelineSvg, FunnelSvg, GlossaryIcon, HookAbTestSvg, SoloVsOrchestraSvg } from "./scenes"
 import { AgentTerminalSvg, ConductorSceneSvg, EditorTimelineSvg, WorkflowCanvasSvg } from "./mockups"
+import { AnalogyArt, RoleArt } from "./concept-art"
 import { CodeWindow } from "../vibe-coding/code-window"
 import { AutomationLevels, CampaignWalkthrough, CopyButton, ProcessExplorer } from "./interactive"
 
@@ -26,7 +27,6 @@ export default function AiOrchestraPage() {
       <Header />
       <main className="flex-1">
         <PageHero {...hero}><ConductorSceneSvg stages={process.stages} /></PageHero>
-        <WhyProjectTabs current="/why-project/ai-orchestra" />
 
         {/* 01 Concept */}
         <section id={concept.id} className="scroll-mt-32 py-24">
@@ -35,13 +35,23 @@ export default function AiOrchestraPage() {
             <Figure caption="같은 AI라도 ‘통째로 맡기기’와 ==‘나눠서 지휘하기’==는 결과가 다릅니다.">
               <SoloVsOrchestraSvg />
             </Figure>
-            <NumberedCards items={concept.roles} />
+            <div className="mb-14 grid gap-4 md:grid-cols-3">
+              {concept.roles.map((r, i) => (
+                <div key={r.title} className="rounded-2xl border bg-gray-950/60 p-6 transition hover:-translate-y-1" style={{ borderColor: `${r.color}55` }}>
+                  <div className="mb-4 rounded-xl bg-white/[0.02] p-2"><RoleArt title={r.title} color={r.color} /></div>
+                  <span className="text-sm font-bold" style={{ color: r.color }}>{String(i + 1).padStart(2, "0")}</span>
+                  <h3 className="mb-2 mt-1 text-lg font-bold text-white">{r.title}</h3>
+                  <p className="text-sm leading-relaxed text-gray-400 break-keep"><H text={r.desc} /></p>
+                </div>
+              ))}
+            </div>
             <div className="mb-14 rounded-3xl border border-white/10 bg-white/[0.02] p-6 md:p-8">
               <div className="mb-5 text-center text-xs font-bold tracking-widest text-gray-400">오케스트라로 이해하기 — 이 페이지의 용어</div>
               <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
                 {concept.analogy.map((a) => (
                   <div key={a.term} className="rounded-2xl border border-white/5 bg-gray-950/60 p-4">
-                    <dt className="mb-1 text-lg font-extrabold" style={{ color: a.color }}>{a.term}</dt>
+                    <AnalogyArt term={a.term} color={a.color} />
+                    <dt className="mb-1 mt-2 text-lg font-extrabold" style={{ color: a.color }}>{a.term}</dt>
                     <dd className="text-sm leading-relaxed text-gray-300 break-keep"><H text={a.meaning} /></dd>
                   </div>
                 ))}

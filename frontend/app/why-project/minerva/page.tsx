@@ -3,13 +3,13 @@ import { ArrowRight, Check } from "lucide-react"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { Highlight as H } from "../components/Highlight"
-import { CtaBlock, Figure, PageHero, SectionHeader, Takeaway, WhyProjectTabs } from "../components/blocks"
+import { CtaBlock, Figure, PageHero, SectionHeader, Takeaway } from "../components/blocks"
 import { minervaContent } from "./content"
 import { minervaStory } from "./story"
 import { MvAlumniMapSvg, MvCompetencySvg, MvOutcomeDonutsSvg, MvRankingSvg } from "./story-visuals"
 import { CaseExplorer, CityExplorer, LensExplorer } from "./interactive"
 import { CampusVsWorldSvg, CityPanoramaSvg, ProjectCycleSvg } from "./scenes"
-import { FlippedFlowSvg, IcebergSvg, LensHexSvg, ProblemFunnelSvg, SeminarSvg, ValueCrossSvg, YearStairSvg } from "./visuals"
+import { AdmissionPipelineSvg, MinervaBridgeSvg, FlippedFlowSvg, IcebergSvg, LensHexSvg, ProblemFunnelSvg, SeminarSvg, ValueCrossSvg, YearStairSvg } from "./visuals"
 
 export const metadata: Metadata = {
   title: "미네르바 스쿨 | 왜 프로젝트인가",
@@ -31,7 +31,6 @@ export default function MinervaPage() {
           </div>
           <p className="mt-2 text-xs text-gray-500 md:hidden">← 옆으로 밀어 7개 도시 보기 →</p>
         </PageHero>
-        <WhyProjectTabs current="/why-project/minerva" />
 
         {/* 01 */}
         <section id={outcome.id} className="scroll-mt-32 py-24">
@@ -125,6 +124,9 @@ export default function MinervaPage() {
                 </div>
               ))}
             </div>
+            <Figure caption="점수 필터를 걷어 내고 — 사고력(챌린지)과 실행력(성취 자료)으로 봅니다. 준비 전략은 각 단계로 곧장 연결됩니다">
+              <div className="-mx-2 overflow-x-auto px-2 [scrollbar-width:none]"><div className="min-w-[760px]"><AdmissionPipelineSvg /></div></div>
+            </Figure>
             <div className="rounded-3xl border border-emerald-500/30 bg-emerald-500/[0.05] p-8">
               <h3 className="mb-5 text-lg font-bold text-emerald-300">{admission.prep.title}</h3>
               <ul className="grid gap-3 md:grid-cols-2">
@@ -158,6 +160,9 @@ export default function MinervaPage() {
                 </div>
               ))}
             </div>
+            <Figure caption="미네르바 4년의 구조를 고교 프로젝트로 미리 — 두 트랙은 같은 역량으로 이어집니다">
+              <div className="-mx-2 overflow-x-auto px-2 [scrollbar-width:none]"><div className="min-w-[760px]"><MinervaBridgeSvg mapping={link.mapping} /></div></div>
+            </Figure>
             <Takeaway text={link.quote} />
             <p className="mt-12 text-center text-xs text-gray-600 break-keep">{source}</p>
           </div>

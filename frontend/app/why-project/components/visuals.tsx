@@ -580,51 +580,44 @@ export function SkillShiftSvg() {
     { t: "시스템 설계", from: 45, to: 88 },
     { t: "결과 검증 · 책임", from: 40, to: 90 },
   ]
-  const X0 = 212
-  const SPAN = 428
-  const px = (v: number) => X0 + (v / 100) * SPAN
-  const AXIS = 344
-  const group = (rows: typeof down, y0: number, color: string, label: string, arrow: string) => (
+  const BAR = 190
+  const panel = (rows: typeof down, x0: number, color: string, soft: string, title: string, sub: string, up: boolean) => (
     <g>
-      <text x="20" y={y0 - 22} fontSize="13" fontWeight="800" fill={color}>{arrow} {label}</text>
+      <rect x={x0} y="16" width="340" height="356" rx="18" fill={color} fillOpacity="0.05" stroke={color} strokeOpacity="0.35" />
+      <circle cx={x0 + 34} cy="50" r="16" fill={color} fillOpacity="0.2" />
+      <path d={up ? `M${x0 + 34} 41 l8 10 h-16 z M${x0 + 31} 51 h6 v8 h-6 z` : `M${x0 + 34} 59 l8 -10 h-16 z M${x0 + 31} 49 h6 v-8 h-6 z`} fill={color} />
+      <text x={x0 + 60} y="47" fontSize="16" fontWeight="800" fill={color}>{title}</text>
+      <text x={x0 + 60} y="64" fontSize="10.5" fill="#9ca3af">{sub}</text>
       {rows.map((r, i) => {
-        const y = y0 + i * 36
-        const f = px(r.from)
-        const t = px(r.to)
-        const dir = t > f ? 1 : -1
+        const y = 100 + i * 68
+        const d = r.to - r.from
         return (
           <g key={r.t}>
-            <text x="20" y={y + 4.5} fontSize="12.5" fill="#d1d5db">{r.t}</text>
-            <line x1={X0} y1={y} x2={X0 + SPAN} y2={y} stroke="#ffffff" strokeOpacity="0.05" strokeWidth="13" strokeLinecap="round" />
-            <line x1={f} y1={y} x2={t - dir * 10} y2={y} stroke={color} strokeOpacity="0.35" strokeWidth="6" strokeLinecap="round" />
-            <circle cx={f} cy={y} r="6" fill="#0b0b12" stroke="#9ca3af" strokeWidth="2" />
-            <circle cx={t} cy={y} r="10" fill={color} fillOpacity="0.2">
-              <animate attributeName="r" values="10;13;10" dur="3s" begin={`${i * 0.25}s`} repeatCount="indefinite" />
-            </circle>
-            <circle cx={t} cy={y} r="5.5" fill={color} />
-            <path d={`M${t + dir * 15} ${y} l${-dir * 9} -5.5 v11 z`} fill={color} />
+            <text x={x0 + 20} y={y} fontSize="13.5" fontWeight="700" fill="#f3f4f6">{r.t}</text>
+            <rect x={x0 + 266} y={y - 14} width="56" height="22" rx="11" fill={color} />
+            <text x={x0 + 294} y={y + 1.5} textAnchor="middle" fontSize="12" fontWeight="800" fill="#0b0b12">{d > 0 ? `+${d}` : d}</text>
+
+            <text x={x0 + 20} y={y + 22} fontSize="10" fill="#9ca3af">과거</text>
+            <rect x={x0 + 66} y={y + 13} width={BAR} height="11" rx="5.5" fill="#ffffff" fillOpacity="0.05" />
+            <rect x={x0 + 66} y={y + 13} width={(r.from / 100) * BAR} height="11" rx="5.5" fill="#6b7280" />
+            <text x={x0 + 66 + (r.from / 100) * BAR + 6} y={y + 22} fontSize="10" fontWeight="700" fill="#9ca3af">{r.from}</text>
+
+            <text x={x0 + 20} y={y + 40} fontSize="10" fontWeight="700" fill={soft}>AI 시대</text>
+            <rect x={x0 + 66} y={y + 31} width={BAR} height="11" rx="5.5" fill="#ffffff" fillOpacity="0.05" />
+            <rect x={x0 + 66} y={y + 31} width={(r.to / 100) * BAR} height="11" rx="5.5" fill={color}>
+              <animate attributeName="width" values={`${(r.from / 100) * BAR};${(r.to / 100) * BAR}`} dur="1.6s" begin={`${i * 0.15}s`} fill="freeze" />
+            </rect>
+            <text x={x0 + 66 + (r.to / 100) * BAR + 6} y={y + 40} fontSize="10.5" fontWeight="800" fill={soft}>{r.to}</text>
           </g>
         )
       })}
     </g>
   )
   return (
-    <svg viewBox="0 0 700 400" className="h-auto w-full" style={font} role="img" aria-label="채용에서 중요도가 줄어드는 역량과 늘어나는 역량을 과거와 AI 시대로 비교한 그림">
-      {group(down, 58, "#f87171", "중요도가 줄어드는 것", "▼")}
-      {group(up, 200, "#34d399", "중요도가 커지는 것", "▲")}
-
-      <line x1={X0} y1={AXIS} x2={X0 + SPAN} y2={AXIS} stroke="#ffffff" strokeOpacity="0.08" />
-      <text x={X0} y={AXIS + 16} fontSize="10" fill="#6b7280">낮음</text>
-      <text x={X0 + SPAN / 2} y={AXIS + 16} textAnchor="middle" fontSize="10" fill="#6b7280">채용에서 보는 비중</text>
-      <text x={X0 + SPAN} y={AXIS + 16} textAnchor="end" fontSize="10" fill="#6b7280">높음</text>
-
-      <g transform="translate(212 382)">
-        <circle cx="6" cy="-4" r="6" fill="#0b0b12" stroke="#9ca3af" strokeWidth="2" />
-        <text x="20" y="0" fontSize="10.5" fill="#9ca3af">과거</text>
-        <circle cx="76" cy="-4" r="5.5" fill="#f87171" />
-        <circle cx="90" cy="-4" r="5.5" fill="#34d399" />
-        <text x="104" y="0" fontSize="10.5" fill="#9ca3af">AI 시대</text>
-      </g>
+    <svg viewBox="0 0 720 388" className="h-auto w-full" style={font} role="img" aria-label="채용에서 보는 비중 비교. 줄어드는 것: 알고리즘 암기 85에서 35, 코드 타이핑 속도 75에서 20, 자격증과 스펙 70에서 30. 커지는 것: 문제 정의와 기획 35에서 92, 프롬프트와 지시 설계 10에서 85, 시스템 설계 45에서 88, 결과 검증과 책임 40에서 90">
+      {panel(down, 12, "#f87171", "#fca5a5", "중요도가 줄어드는 것", "AI가 대신 잘하는 일", false)}
+      {panel(up, 368, "#34d399", "#6ee7b7", "중요도가 커지는 것", "사람만 할 수 있는 일", true)}
+      <path d="M352 194 h8 l-4 -6 m4 6 l-4 6" stroke="#9ca3af" strokeWidth="2" fill="none" strokeLinecap="round" />
     </svg>
   )
 }
@@ -734,6 +727,51 @@ function Person({ x, y, color }: { x: number; y: number; color: string }) {
   )
 }
 
+function TaskGlyph({ i, c }: { i: number; c: string }) {
+  const mono = { fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace" }
+  if (i === 0)
+    return (
+      <g>
+        <text x="8" y="16" fontSize="9" fontWeight="800" fill={c} style={mono}>{"</>"}</text>
+        {[[8, 30, "#c084fc"], [14, 22, "#4ade80"], [14, 34, "#93c5fd"], [8, 14, "#e5e7eb"]].map(([x, w, col], k) => (
+          <rect key={k} x={x as number} y={22 + k * 6} width={w as number} height="3" rx="1.5" fill={col as string} fillOpacity="0.85" />
+        ))}
+        <rect x="26" y="40" width="3" height="6" fill={c}><animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite" /></rect>
+      </g>
+    )
+  if (i === 1)
+    return (
+      <g>
+        {[0, 1, 2].map((k) => (
+          <g key={k}>
+            <circle cx="13" cy={13 + k * 12} r="4" fill={c} />
+            <path d={`M11 ${13 + k * 12} l1.5 1.5 3 -3`} stroke="#0b0b12" strokeWidth="1.3" fill="none" />
+            <rect x="21" y={11 + k * 12} width={[38, 30, 34][k]} height="4" rx="2" fill={c} fillOpacity="0.5" />
+          </g>
+        ))}
+      </g>
+    )
+  if (i === 2)
+    return (
+      <g>
+        <rect x="14" y="6" width="44" height="40" rx="3" fill="#f8fafc" />
+        {[0, 1, 2, 3].map((k) => <rect key={k} x="19" y={12 + k * 7} width={[30, 34, 22, 28][k]} height="2.6" rx="1.3" fill={k === 2 ? "#f87171" : "#cbd5e1"} />)}
+        <rect x="17" y="24" width="30" height="8" rx="2" fill="none" stroke="#f87171" strokeWidth="1.2" strokeDasharray="2 1.5">
+          <animate attributeName="opacity" values="1;0.2;1" dur="1.2s" repeatCount="indefinite" />
+        </rect>
+        <text x="52" y="31" fontSize="8" fontWeight="800" fill="#f87171">!</text>
+      </g>
+    )
+  return (
+    <g>
+      <path d="M18 34 a8 8 0 0 1 2 -15.5 a11 11 0 0 1 21 -3 a9 9 0 0 1 12 9 a6 6 0 0 1 -1 11.5 z" fill={c} fillOpacity="0.25" stroke={c} strokeWidth="1.4" />
+      <path d="M36 40 V22 M30 28 l6 -6 6 6" stroke="#f9fafb" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round">
+        <animateTransform attributeName="transform" type="translate" values="0 2;0 -2;0 2" dur="1.6s" repeatCount="indefinite" />
+      </path>
+    </g>
+  )
+}
+
 export function CompeteVsCommandSvg() {
   const same = ["문법 암기", "알고리즘 풀이", "단순 구현"]
   const bots = [
@@ -780,13 +818,19 @@ export function CompeteVsCommandSvg() {
         <g key={b.t}>
           <path d={`M560 148 C 560 180, ${b.x} 170, ${b.x} 204`} fill="none" stroke={b.c} strokeOpacity="0.6" strokeWidth="1.5" strokeDasharray="4 4"><DashFlow /></path>
           <Pulse path={`M560 148 C 560 180, ${b.x} 170, ${b.x} 204`} color={b.c} dur="2s" begin={`${i * 0.4}s`} />
-          <Bot x={b.x} y={232} color={b.c} bug={b.bug} />
-          <text x={b.x} y="268" textAnchor="middle" fontSize="11" fill={b.c}>{b.t}</text>
+          <g transform={`translate(${b.x - 36} 204)`}>
+            <rect width="72" height="70" rx="9" fill="#0b0b12" stroke={b.c} strokeWidth="1.6" />
+            <rect width="72" height="70" rx="9" fill={b.c} fillOpacity="0.07" />
+            <TaskGlyph i={i} c={b.c} />
+            <rect y="50" width="72" height="20" rx="9" fill={b.c} />
+            <rect y="50" width="72" height="8" fill={b.c} />
+            <text x="36" y="64" textAnchor="middle" fontSize="10.5" fontWeight="800" fill="#0b0b12">{b.t}</text>
+          </g>
         </g>
       ))}
-      <path d="M668 102 C 668 150, 640 170, 624 204" fill="none" stroke="#34d399" strokeWidth="2" />
-      <circle cx="622" cy="212" r="11" fill="none" stroke="#34d399" strokeWidth="2.5" />
-      <line x1="630" y1="220" x2="640" y2="232" stroke="#34d399" strokeWidth="3" strokeLinecap="round" />
+      <path d="M668 102 C 668 150, 650 180, 630 210" fill="none" stroke="#34d399" strokeWidth="2" />
+      <circle cx="622" cy="224" r="12" fill="#34d399" fillOpacity="0.1" stroke="#34d399" strokeWidth="2.5" />
+      <line x1="631" y1="233" x2="642" y2="246" stroke="#34d399" strokeWidth="3.5" strokeLinecap="round" />
       <text x="560" y="306" textAnchor="middle" fontSize="13" fontWeight="800" fill="#6ee7b7">AI의 오류를 잡고 책임지면 → 대체 불가</text>
     </svg>
   )

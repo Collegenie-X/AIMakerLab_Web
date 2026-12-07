@@ -32,7 +32,7 @@ export const companyInfoItems: CompanyInfoItem[] = [
     label: '주소', 
     value: '경기도 하남시 풍산동 미사강변서로 16\n 하우스디스마트벨리 10층 F1046호' 
   },
-  { label: '대표메일', value: 'support.aimakerlab@gmail.com', isEmail: true },
+  { label: '대표메일', value: 'jpdarrencompany@gmail.com', isEmail: true },
 ]
 
 export const customerCenterItems: CustomerCenterItem[] = [
@@ -58,4 +58,4 @@ export const policyLinks: PolicyLink[] = [
   { label: '이메일무단수집거부', href: '/email-policy' },
 ]
 
-export const copyrightText = 'COPYRIGHT © 2019 AI Maker LAB ALL RIGHTS RESERVED.'
+export const copyrightText = 'COPYRIGHT © 10000 LAB ALL RIGHTS RESERVED.'

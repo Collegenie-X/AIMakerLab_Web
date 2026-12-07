@@ -3,9 +3,9 @@ import { Check, ExternalLink, RotateCcw, Minus, Plus } from "lucide-react"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { Highlight as H } from "../components/Highlight"
-import { CompareLists, CtaBlock, Figure, PageHero, SectionHeader, Takeaway, WhyProjectTabs } from "../components/blocks"
+import { CompareLists, CtaBlock, Figure, PageHero, SectionHeader, Takeaway } from "../components/blocks"
 import { meisterContent } from "./content"
-import { ChoiceForkSvg, MeisterHeroSvg, VacationTimelineSvg } from "./visuals"
+import { ChoiceForkSvg, MeisterHeroSvg, PerceptionShiftSvg, ReasonIconSvg, ClubProjectSvg, HighSchoolProjectSvg, VacationTimelineSvg } from "./visuals"
 import { PickStepsSvg, SchoolCompareSvg, AdmissionCalendarSvg, CareerFunnelSvg, CollegePathSvg, SchoolIcon, Top20RadarSvg } from "./infographics"
 
 export const metadata: Metadata = {
@@ -23,20 +23,36 @@ export default function MeisterPage() {
         <PageHero {...hero}>
           <div className="mx-auto max-w-4xl"><MeisterHeroSvg /></div>
         </PageHero>
-        <WhyProjectTabs current="/why-project/meister" />
 
         {/* 01 Rise */}
         <section id={rise.id} className="scroll-mt-32 py-24">
           <div className="mx-auto max-w-6xl px-4">
             <SectionHeader {...rise} />
+            <Figure caption="==막다른 길==로 보이던 선택이, 지금은 ==계단처럼 쌓이는 경력==의 출발점입니다">
+              <PerceptionShiftSvg />
+            </Figure>
             <CompareLists before={rise.before} after={rise.after} accent="emerald" />
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {rise.reasons.map((r) => (
                 <div key={r.title} className="rounded-2xl border bg-gray-950/60 p-6" style={{ borderColor: `${r.color}55` }}>
+                  <div className="mb-4"><ReasonIconSvg kind={r.icon} color={r.color} /></div>
                   <h3 className="mb-2 font-bold" style={{ color: r.color }}>{r.title}</h3>
                   <p className="text-sm leading-relaxed text-gray-400 break-keep"><H text={r.desc} /></p>
                 </div>
               ))}
+            </div>
+            <div className="mt-8 grid items-center gap-8 rounded-3xl border-2 border-pink-400/40 bg-gradient-to-br from-pink-500/10 via-gray-950 to-violet-500/10 p-6 md:grid-cols-2 md:p-10">
+              <div>
+                <span className="mb-4 inline-block rounded-full bg-pink-500 px-3 py-1 text-xs font-bold text-gray-950">★ {rise.club.badge}</span>
+                <h3 className="mb-4 text-2xl font-bold text-white break-keep md:text-3xl"><H text={rise.club.title} /></h3>
+                <p className="mb-6 leading-relaxed text-gray-300 break-keep"><H text={rise.club.desc} /></p>
+                <ul className="space-y-3">
+                  {rise.club.points.map((p) => (
+                    <li key={p} className="flex gap-3 text-sm text-gray-300 break-keep"><Check className="mt-0.5 h-4 w-4 shrink-0 text-pink-400" /><span><H text={p} /></span></li>
+                  ))}
+                </ul>
+              </div>
+              <ClubProjectSvg />
             </div>
           </div>
         </section>
@@ -167,7 +183,7 @@ export default function MeisterPage() {
             <SectionHeader {...vacation} />
             <div className="overflow-x-auto">
               <Figure caption="중1 여름부터 중3 겨울까지 — ==원서(중3 가을) 전 방학은 다섯 번==, 마지막은 합격 후의 준비">
-                <div className="min-w-[680px]"><VacationTimelineSvg items={vacation.middle} /></div>
+                <div className="min-w-[760px]"><VacationTimelineSvg items={vacation.middle} /></div>
               </Figure>
             </div>
             <div className="mb-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -183,7 +199,12 @@ export default function MeisterPage() {
                 </div>
               ))}
             </div>
-            <h3 className="mb-6 text-center text-xl font-bold text-white">고등학교에 가서도, 방학이 실력을 만듭니다</h3>
+            <h3 className="mb-6 text-center text-xl font-bold text-white">고등학교 3년도, 프로젝트가 실력을 만듭니다</h3>
+            <div className="overflow-x-auto">
+              <Figure caption="학년마다 ==프로젝트의 규모와 팀==이 커지고, 결국 ==하나의 포트폴리오==로 모입니다">
+                <div className="min-w-[680px]"><HighSchoolProjectSvg /></div>
+              </Figure>
+            </div>
             <div className="mb-14 grid gap-4 md:grid-cols-3">
               {vacation.high.map((h) => (
                 <div key={h.when} className="relative rounded-2xl border border-emerald-400/30 bg-emerald-400/[0.04] p-6">

@@ -340,3 +340,115 @@ export function ExamPapersSvg({ blocks }: { blocks: { tag: string; color: string
     </svg>
   )
 }
+
+/** 01 — 객관식 OMR 답안지 → IB의 에세이 · 탐구 보고서 · 구술 · 학생 질문 */
+export function ExamShiftSvg() {
+  const id = "es"
+  const rose = "#fb7185"
+  const vio = "#a78bfa"
+  const marked = [2, 0, 4, 1, 3, 2, 0, 4]
+  const cards = [
+    { x: 560, y: 40, label: "에세이 · 논술", sub: "주장 → 근거 → 반론" },
+    { x: 750, y: 40, label: "탐구 보고서 (IA)", sub: "실험 · 조사 · 데이터" },
+    { x: 560, y: 190, label: "구술 평가", sub: "자기 말로 방어" },
+    { x: 750, y: 190, label: "학생이 만든 질문", sub: "연구 질문 직접 설계" },
+  ]
+  return (
+    <svg viewBox="0 0 960 340" className="h-auto w-full" style={font} role="img" aria-label="왼쪽은 5지선다에 마킹하는 OMR 답안지, 오른쪽은 에세이, 탐구 보고서, 구술 평가, 학생이 직접 만든 질문으로 평가하는 IB 방식">
+      <Defs id={id} />
+      <ellipse cx="200" cy="170" rx="170" ry="120" fill={rose} opacity="0.08" filter={`url(#${id}-blur)`} />
+      <ellipse cx="740" cy="170" rx="230" ry="140" fill={vio} opacity="0.16" filter={`url(#${id}-blur)`} />
+
+      {/* OMR sheet */}
+      <g transform="rotate(-3 200 170)">
+        <rect x="90" y="34" width="220" height="270" rx="8" fill="#f1f5f9" filter={`url(#${id}-soft)`} />
+        <rect x="90" y="34" width="220" height="30" rx="8" fill="#94a3b8" />
+        <text x="200" y="54" textAnchor="middle" fontSize="12" fontWeight="700" fill="#f8fafc">OMR 답안지</text>
+        {marked.map((m, r) => (
+          <g key={r}>
+            <text x="112" y={92 + r * 26} textAnchor="middle" fontSize="10" fontWeight="700" fill="#64748b">{r + 1}</text>
+            {[0, 1, 2, 3, 4].map((c) => (
+              <ellipse key={c} cx={140 + c * 34} cy={88 + r * 26} rx="10" ry="7" fill={c === m ? INK : "none"} stroke={c === m ? INK : "#cbd5e1"} strokeWidth="1.5" />
+            ))}
+          </g>
+        ))}
+      </g>
+      <text x="200" y="330" textAnchor="middle" fontSize="13" fontWeight="700" fill="#9ca3af">정답 하나를 고른다</text>
+
+      {/* arrow */}
+      <path d="M360 170 H500" stroke={`url(#${id}-brand)`} strokeWidth="4" strokeLinecap="round" strokeDasharray="2 10" />
+      <path d="M492 158 L508 170 L492 182" fill="none" stroke={vio} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+      <text x="430" y="152" textAnchor="middle" fontSize="12" fontWeight="700" fill="#c4b5fd">평가가 바뀌면</text>
+      <text x="430" y="198" textAnchor="middle" fontSize="12" fontWeight="700" fill="#c4b5fd">공부가 바뀐다</text>
+
+      {/* IB cards */}
+      {cards.map((c, i) => (
+        <g key={c.label}>
+          <rect x={c.x} y={c.y} width="170" height="130" rx="14" fill="#14111f" stroke={vio} strokeOpacity="0.45" filter={`url(#${id}-soft)`} />
+          <g transform={`translate(${c.x + 20} ${c.y + 20})`}>
+            {i === 0 && <>
+              <rect width="34" height="44" rx="4" fill="#f8fafc" />
+              {[0, 1, 2, 3, 4].map((k) => <rect key={k} x="6" y={8 + k * 7} width={[22, 18, 22, 14, 20][k]} height="3" rx="1.5" fill={k === 1 ? vio : "#cbd5e1"} />)}
+            </>}
+            {i === 1 && <>
+              <path d="M10 0 h14 v14 l10 26 a4 4 0 0 1 -4 6 h-26 a4 4 0 0 1 -4 -6 l10 -26 z" fill="none" stroke="#e5e7eb" strokeWidth="2" />
+              <path d="M4 36 l6 -12 h14 l6 12 z" fill={vio} opacity="0.7" />
+              {[0, 1, 2].map((k) => <rect key={k} x={46 + k * 10} y={44 - [16, 28, 22][k]} width="6" height={[16, 28, 22][k]} rx="1.5" fill={vio} />)}
+            </>}
+            {i === 2 && <>
+              <rect x="10" y="0" width="16" height="28" rx="8" fill={vio} />
+              <path d="M4 22 a14 14 0 0 0 28 0 M18 36 v8 M10 44 h16" fill="none" stroke="#e5e7eb" strokeWidth="2.5" strokeLinecap="round" />
+              <path d="M44 8 q10 -6 22 0 M44 20 q14 -6 28 0" fill="none" stroke={vio} strokeWidth="2.5" strokeLinecap="round" opacity="0.8" />
+            </>}
+            {i === 3 && <>
+              <circle cx="22" cy="22" r="22" fill={vio} opacity="0.2" />
+              <text x="22" y="32" textAnchor="middle" fontSize="30" fontWeight="800" fill={vio}>?</text>
+            </>}
+          </g>
+          <text x={c.x + 20} y={c.y + 92} fontSize="14" fontWeight="700" fill="#f9fafb">{c.label}</text>
+          <text x={c.x + 20} y={c.y + 112} fontSize="11.5" fill="#a1a1aa">{c.sub}</text>
+        </g>
+      ))}
+      <text x="740" y="340" textAnchor="middle" fontSize="13" fontWeight="700" fill="#c4b5fd">생각을 증명한다</text>
+    </svg>
+  )
+}
+
+/** 07 — 가상 학생 ‘지민’의 2년: 하나의 질문(해변 쓰레기)이 6개의 산출물로 이어지는 여정 */
+export function JourneyPathSvg({ steps }: { steps: { when: string; title: string; color: string }[] }) {
+  const id = "jp"
+  const pts = [[90, 210], [250, 110], [410, 210], [570, 110], [730, 210], [880, 110]]
+  const path = `M${pts[0][0]} ${pts[0][1]} ` + pts.slice(1).map(([x, y], i) => `C${pts[i][0] + 80} ${pts[i][1]} ${x - 80} ${y} ${x} ${y}`).join(" ")
+  const icon = (i: number, c: string) => {
+    switch (i) {
+      case 0: return <><rect x="-13" y="-16" width="26" height="32" rx="3" fill="#f8fafc" /><text y="9" textAnchor="middle" fontSize="20" fontWeight="800" fill={c}>?</text></>
+      case 1: return <>{[-12, 0, 12].map((x, k) => <rect key={x} x={x - 5} y={-6 - k * 3} width="10" height={18 + k * 3} rx="2" fill="#12121c" stroke={c} strokeWidth="1.5" />)}<path d="M-18 13 H18" stroke="#e5e7eb" strokeWidth="2" strokeLinecap="round" /></>
+      case 2: return <><path d="M-5 -16 h10 v10 l9 18 a3 3 0 0 1 -3 5 h-22 a3 3 0 0 1 -3 -5 l9 -18 z" fill="none" stroke="#e5e7eb" strokeWidth="2" /><path d="M-10 13 l5 -10 h10 l5 10 z" fill={c} /></>
+      case 3: return <>{[-11, 0, 11].map((x) => <circle key={x} cx={x} cy={x === 0 ? -6 : -2} r="5" fill={c} />)}<path d="M-18 14 q7 -12 14 0 M-7 14 q7 -16 14 0 M4 14 q7 -12 14 0" fill="none" stroke={c} strokeWidth="2" /></>
+      case 4: return <><rect x="-13" y="-17" width="26" height="34" rx="3" fill="#f8fafc" />{[0, 1, 2, 3, 4].map((k) => <rect key={k} x="-8" y={-11 + k * 6} width={[16, 12, 16, 10, 14][k]} height="2.5" rx="1.2" fill={k === 0 ? c : "#cbd5e1"} />)}</>
+      default: return <><path d="M-14 -6 L0 -14 L14 -6 L0 2 Z" fill={c} /><path d="M-8 -2 v8 q8 6 16 0 v-8" fill="none" stroke={c} strokeWidth="2" /><path d="M14 -6 v10" stroke="#e5e7eb" strokeWidth="2" /></>
+    }
+  }
+  return (
+    <svg viewBox="0 0 960 320" className="h-auto w-full" style={font} role="img" aria-label="해변 쓰레기에 대한 하나의 질문이 질문 노트, TOK 전시, 화학 IA, CAS 프로젝트, 경제 EE, 학종 지원으로 이어지는 2년의 여정">
+      <Defs id={id} />
+      <ellipse cx="480" cy="160" rx="420" ry="110" fill="#a78bfa" opacity="0.1" filter={`url(#${id}-blur)`} />
+      {/* sea waves at bottom — the beach that started the question */}
+      {[0, 1].map((k) => <path key={k} d={`M0 ${290 + k * 12} ${Array.from({ length: 16 }, (_, j) => `q30 -8 60 0`).join(" ")}`} fill="none" stroke="#38bdf8" strokeOpacity={0.25 - k * 0.1} strokeWidth="2" />)}
+      <text x="480" y="28" textAnchor="middle" fontSize="12.5" fontWeight="700" fill="#9ca3af">질문 하나 — “해변 쓰레기는 왜 늘어날까?” — 가 2년 동안 이어진다</text>
+      <path d={path} fill="none" stroke={`url(#${id}-brand)`} strokeWidth="3" strokeDasharray="3 9" strokeLinecap="round" />
+      {steps.slice(0, 6).map((s, i) => {
+        const [x, y] = pts[i]
+        const up = y < 160
+        return (
+          <g key={s.title}>
+            <circle cx={x} cy={y} r="34" fill="#12121c" stroke={s.color} strokeWidth="2" filter={`url(#${id}-soft)`} />
+            <g transform={`translate(${x} ${y})`}>{icon(i, s.color)}</g>
+            <text x={x} y={up ? y - 62 : y + 56} textAnchor="middle" fontSize="11" fontWeight="700" fill={s.color}>{s.when}</text>
+            <text x={x} y={up ? y - 46 : y + 72} textAnchor="middle" fontSize="13.5" fontWeight="700" fill="#f9fafb">{s.title}</text>
+          </g>
+        )
+      })}
+    </svg>
+  )
+}

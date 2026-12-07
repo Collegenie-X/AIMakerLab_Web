@@ -3,7 +3,7 @@ import { ArrowRight, Check, CircleAlert, Smartphone } from "lucide-react"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { Highlight as H } from "../components/Highlight"
-import { CompareLists, CtaBlock, Figure, NumberedCards, PageHero, SectionHeader, Takeaway, WhyProjectTabs } from "../components/blocks"
+import { CompareLists, CtaBlock, Figure, NumberedCards, PageHero, SectionHeader, Takeaway } from "../components/blocks"
 import { vibeContent } from "./content"
 import { HundredAsksSvg, ServerlessArchSvg } from "./workflow-visuals"
 import { AdminMockSvg, DevtoolsSvg, PipelineSvg, StudioMockSvg, VercelDeploySvg, WebAppMockSvg } from "./mockups"
@@ -26,7 +26,6 @@ export default function VibeCodingPage() {
       <Header />
       <main className="flex-1">
         <PageHero {...hero}><HeroSceneSvg /></PageHero>
-        <WhyProjectTabs current="/why-project/vibe-coding" />
 
         {/* 01 What */}
         <section id={what.id} className="scroll-mt-32 py-24">

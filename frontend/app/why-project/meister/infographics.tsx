@@ -6,60 +6,107 @@ const V = "#a78bfa", S = "#38bdf8", G = "#34d399", Y = "#fbbf24", P = "#f472b6"
 /* ───────── 03 입학 전형: 중3 가을 달력 + 반영 비중 ───────── */
 export function AdmissionCalendarSvg() {
   const months = [
-    { m: "10월", x: 150, c: V, title: "마이스터고", sub: "전국 단위 · 전기", w: [["내신", 45, V], ["면접", 35, "#c4b5fd"], ["자소서·적성", 20, "#ddd6fe"]] },
-    { m: "11월", x: 450, c: S, title: "특성화고 특별전형", sub: "지역 단위 · 미래인재 등", w: [["내신", 60, S], ["면접·학업계획", 30, "#7dd3fc"], ["출결", 10, "#bae6fd"]] },
-    { m: "12월", x: 750, c: G, title: "특성화고 일반전형", sub: "지역 단위 · 내신 중심", w: [["내신", 85, G], ["출결", 15, "#a7f3d0"]] },
+    { m: "10월", x: 150, c: V, title: "마이스터고", sub: "전국 단위 · 전기", tag: "1차 기회", w: [["내신", 45, V], ["면접", 35, "#c4b5fd"], ["자소서·적성", 20, "#ddd6fe"]] },
+    { m: "11월", x: 450, c: S, title: "특성화고 특별전형", sub: "지역 단위 · 미래인재 등", tag: "2차 기회", w: [["내신", 60, S], ["면접·학업계획", 30, "#7dd3fc"], ["출결", 10, "#bae6fd"]] },
+    { m: "12월", x: 750, c: G, title: "특성화고 일반전형", sub: "지역 단위 · 내신 중심", tag: "3차 기회", w: [["내신", 85, G], ["출결", 15, "#a7f3d0"]] },
   ] as const
   const looks = [
-    { x: 150, label: "왜 이 분야?", icon: "?" },
-    { x: 350, label: "수학 · 과학", icon: "∑" },
-    { x: 550, label: "출결 · 인성", icon: "✓" },
-    { x: 750, label: "만들어 본 것", icon: "⚙" },
+    { x: 120, label: "왜 이 분야?", q: "\"이 학과를 고른 계기는?\"", icon: "?" },
+    { x: 340, label: "수학 · 과학", q: "\"좋아하는 단원은?\"", icon: "∑" },
+    { x: 560, label: "출결 · 인성", q: "\"지각·결석 사유는?\"", icon: "✓" },
+    { x: 780, label: "만들어 본 것", q: "\"직접 만든 작품은?\"", icon: "⚙" },
   ]
+  // 9월~1월 주 단위 눈금 (x: 40 → 860)
+  const span = ["9월", "10월", "11월", "12월", "1월"]
+  const mx = (i: number) => 40 + i * 205
+  const arc = (cx: number, cy: number, r: number, a0: number, a1: number) => {
+    const p = (a: number) => [cx + r * Math.cos((a - 90) * Math.PI / 180), cy + r * Math.sin((a - 90) * Math.PI / 180)]
+    const [x0, y0] = p(a0), [x1, y1] = p(a1)
+    return `M${x0} ${y0} A ${r} ${r} 0 ${a1 - a0 > 180 ? 1 : 0} 1 ${x1} ${y1}`
+  }
   return (
-    <svg viewBox="0 0 900 470" className="h-auto w-full" role="img" aria-label="중3 가을 고입 일정과 전형별 반영 비중">
-      {/* 달력 축 */}
-      <line x1="40" y1="70" x2="860" y2="70" stroke={T.line} strokeWidth="2" />
-      <text x="40" y="40" fontSize="13" fill={T.mute}>중3 가을 →</text>
-      {months.map((mo) => (
-        <g key={mo.m}>
-          <circle cx={mo.x} cy="70" r="30" fill={T.bg} stroke={mo.c} strokeWidth="3" />
-          <text x={mo.x} y="77" textAnchor="middle" fontSize="18" fontWeight="800" fill={mo.c}>{mo.m}</text>
-          <line x1={mo.x} y1="100" x2={mo.x} y2="122" stroke={mo.c} strokeDasharray="3 4" />
-          <rect x={mo.x - 130} y="122" width="260" height="190" rx="18" fill={T.bg} stroke={mo.c} strokeOpacity="0.55" />
-          <text x={mo.x} y="156" textAnchor="middle" fontSize="18" fontWeight="800" fill={T.fg}>{mo.title}</text>
-          <text x={mo.x} y="178" textAnchor="middle" fontSize="12" fill={T.mute}>{mo.sub}</text>
-          {/* 반영 비중 막대 */}
-          {(() => {
-            let acc = 0
-            return mo.w.map(([k, v, c]) => {
-              const x0 = mo.x - 110 + (220 * acc) / 100
-              const w = (220 * v) / 100
-              acc += v
-              return (
-                <g key={k}>
-                  <rect x={x0} y="198" width={w - 2} height="34" rx="6" fill={c} />
-                  <text x={x0 + w / 2} y="220" textAnchor="middle" fontSize="12" fontWeight="800" fill="#030712">{v}%</text>
-                </g>
-              )
-            })
-          })()}
-          {mo.w.map(([k, , c], i) => (
-            <g key={k}>
-              <rect x={mo.x - 110} y={250 + i * 18} width="10" height="10" rx="2" fill={c} />
-              <text x={mo.x - 94} y={259 + i * 18} fontSize="12" fill="#d1d5db">{k}</text>
-            </g>
-          ))}
+    <svg viewBox="0 0 900 600" className="h-auto w-full" role="img" aria-label="중3 가을 고입 일정, 전형별 반영 비중, 탈락 시 다음 기회, 면접 공통 질문">
+      <defs>
+        <linearGradient id="ac-track" x1="0" x2="1"><stop offset="0" stopColor="#4b5563" /><stop offset="0.3" stopColor={V} /><stop offset="0.6" stopColor={S} /><stop offset="0.85" stopColor={G} /><stop offset="1" stopColor="#4b5563" /></linearGradient>
+        <pattern id="ac-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke={Y} strokeOpacity="0.35" strokeWidth="2" /></pattern>
+        <marker id="ac-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill={P} /></marker>
+      </defs>
+
+      {/* 월 · 주 눈금 */}
+      <text x="40" y="22" fontSize="12" fontWeight="700" fill={T.mute}>중3 가을 → 겨울</text>
+      <rect x={mx(0)} y="40" width="170" height="16" rx="8" fill="url(#ac-hatch)" stroke={Y} strokeOpacity="0.5" />
+      <text x={mx(0) + 85} y="52" textAnchor="middle" fontSize="10" fontWeight="700" fill={Y}>원서 준비 · 자소서 · 면접 연습</text>
+      <rect x="40" y="76" width="820" height="8" rx="4" fill="url(#ac-track)" />
+      {span.map((s, i) => (
+        <g key={s}>
+          <line x1={mx(i)} y1="70" x2={mx(i)} y2="92" stroke={T.mute} />
+          <text x={mx(i)} y="108" textAnchor={i === 4 ? "end" : "start"} fontSize="11" fill={T.dim}>{s}</text>
+          {i < 4 && [1, 2, 3].map((w) => <line key={w} x1={mx(i) + w * 51} y1="74" x2={mx(i) + w * 51} y2="86" stroke="#030712" strokeOpacity="0.6" />)}
         </g>
       ))}
-      <text x="450" y="340" textAnchor="middle" fontSize="11" fill={T.dim}>※ 여러 학교 요강을 묶은 대략적 경향 — 학교마다 다르니 지원 학교 요강을 꼭 확인</text>
+      {/* 합격 발표 마커 */}
+      {[{ x: 330, c: V }, { x: 560, c: S }, { x: 800, c: G }].map((r, i) => (
+        <g key={i} transform={`translate(${r.x} 80)`}>
+          <path d="M0 -14 L6 -6 L0 2 L-6 -6 Z" fill={r.c} stroke="#030712" />
+        </g>
+      ))}
+      <text x="860" y="130" textAnchor="end" fontSize="10" fill={T.dim}>◆ 합격 발표 (대략)</text>
+
+      {/* 전형 카드 */}
+      {months.map((mo, mi) => {
+        let acc = 0
+        const cy = 250
+        return (
+          <g key={mo.m}>
+            <line x1={mo.x} y1="84" x2={mo.x} y2="146" stroke={mo.c} strokeDasharray="3 4" />
+            <rect x={mo.x - 135} y="146" width="270" height="230" rx="20" fill={T.bg} stroke={mo.c} strokeOpacity="0.6" />
+            <rect x={mo.x - 135} y="146" width="270" height="6" rx="3" fill={mo.c} />
+            <rect x={mo.x - 118} y="164" width="58" height="22" rx="11" fill={mo.c} />
+            <text x={mo.x - 89} y="179" textAnchor="middle" fontSize="12" fontWeight="800" fill="#030712">{mo.m}</text>
+            <text x={mo.x + 118} y="179" textAnchor="end" fontSize="10.5" fontWeight="700" fill={mo.c}>{mo.tag}</text>
+            <text x={mo.x - 118} y="210" fontSize="16" fontWeight="800" fill={T.fg}>{mo.title}</text>
+            <text x={mo.x - 118} y="228" fontSize="11" fill={T.mute}>{mo.sub}</text>
+            {/* 도넛 */}
+            <circle cx={mo.x - 66} cy={cy + 52} r="40" fill="none" stroke="#1f2937" strokeWidth="14" />
+            {mo.w.map(([k, v, c]) => {
+              const a0 = acc * 3.6, a1 = (acc + v) * 3.6 - 2
+              acc += v
+              return <path key={k} d={arc(mo.x - 66, cy + 52, 40, a0, a1)} fill="none" stroke={c} strokeWidth="14" />
+            })}
+            <text x={mo.x - 66} y={cy + 50} textAnchor="middle" fontSize="18" fontWeight="800" fill={mo.c}>{mo.w[0][1]}%</text>
+            <text x={mo.x - 66} y={cy + 66} textAnchor="middle" fontSize="10" fill={T.mute}>내신</text>
+            {/* 범례 + 미니 막대 */}
+            {mo.w.map(([k, v, c], i) => (
+              <g key={k} transform={`translate(${mo.x - 12} ${cy + 22 + i * 30})`}>
+                <rect width="10" height="10" rx="2" fill={c} />
+                <text x="16" y="9" fontSize="11.5" fill="#d1d5db">{k}</text>
+                <rect y="15" width="118" height="5" rx="2.5" fill="#1f2937" />
+                <rect y="15" width={1.18 * v} height="5" rx="2.5" fill={c} />
+                <text x="118" y="9" textAnchor="end" fontSize="11" fontWeight="700" fill={c}>{v}%</text>
+              </g>
+            ))}
+            {/* 다음 기회 화살표 */}
+            {mi < 2 && (
+              <g>
+                <path d={`M${mo.x + 70} 382 C ${mo.x + 120} 420, ${mo.x + 180} 420, ${mo.x + 230} 382`} fill="none" stroke={P} strokeWidth="2" strokeDasharray="5 4" markerEnd="url(#ac-arr)" />
+                <text x={mo.x + 150} y="428" textAnchor="middle" fontSize="11" fontWeight="700" fill={P}>불합격해도 다음 기회</text>
+              </g>
+            )}
+          </g>
+        )
+      })}
+      <text x="450" y="452" textAnchor="middle" fontSize="11" fill={T.dim}>※ 여러 학교 요강을 묶은 대략적 경향 — 학교마다 다르니 지원 학교 요강을 꼭 확인</text>
+
       {/* 면접관이 보는 4가지 */}
-      <text x="450" y="380" textAnchor="middle" fontSize="15" fontWeight="700" fill={Y}>면접관이 공통으로 묻는 4가지</text>
+      <line x1="40" y1="470" x2="860" y2="470" stroke={T.line} strokeDasharray="2 6" />
+      <text x="450" y="496" textAnchor="middle" fontSize="15" fontWeight="700" fill={Y}>면접관이 공통으로 묻는 4가지</text>
       {looks.map((l) => (
-        <g key={l.label}>
-          <circle cx={l.x} cy="420" r="24" fill={`${Y}22`} stroke={Y} />
-          <text x={l.x} y="428" textAnchor="middle" fontSize="20" fontWeight="800" fill={Y}>{l.icon}</text>
-          <text x={l.x + 34} y="425" fontSize="14" fontWeight="700" fill={T.fg}>{l.label}</text>
+        <g key={l.label} transform={`translate(${l.x} 545)`}>
+          <rect x="-100" y="-32" width="200" height="64" rx="14" fill={`${Y}0d`} stroke={Y} strokeOpacity="0.4" />
+          <circle cx="-70" cy="0" r="20" fill={`${Y}22`} stroke={Y} />
+          <text x="-70" y="7" textAnchor="middle" fontSize="18" fontWeight="800" fill={Y}>{l.icon}</text>
+          <text x="-40" y="-4" fontSize="13.5" fontWeight="700" fill={T.fg}>{l.label}</text>
+          <text x="-40" y="15" fontSize="10.5" fill={T.mute}>{l.q}</text>
         </g>
       ))}
     </svg>

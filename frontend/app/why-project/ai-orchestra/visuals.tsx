@@ -55,7 +55,7 @@ export function ProcessMapSvg({ stages }: { stages: { step: string; name: string
   const last = xs[xs.length - 1]
   const loop = `M${first} ${y} H${last} V230 H${first} Z`
   return (
-    <svg viewBox="0 0 760 300" className="h-auto w-full" style={font} role="img" aria-label="정하기부터 개선까지 7단계가 이어지고, 단계 사이마다 사람이 판단하는 통과 기준이 있으며, 각 단계는 산출물을 남기고, 마지막 개선 단계는 다시 처음으로 돌아가는 프로세스 지도">
+    <svg viewBox="0 0 760 370" className="h-auto w-full" style={font} role="img" aria-label="정하기부터 개선까지 7단계가 이어지고, 단계 사이마다 사람이 판단하는 통과 기준이 있으며, 각 단계는 산출물을 남기고, 마지막 개선 단계는 다시 처음으로 돌아가는 프로세스 지도">
       <defs>
         <marker id="pm-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
           <path d="M0 0 L10 5 L0 10 z" fill="#a78bfa" />
@@ -70,6 +70,15 @@ export function ProcessMapSvg({ stages }: { stages: { step: string; name: string
         <text x="450" y="29">산출물</text>
       </g>
 
+      {/* 단계별 미니 일러스트 */}
+      {stages.map((s, i) => (
+        <g key={`art-${s.step}`} transform={`translate(${xs[i] - 22} 44)`}>
+          <circle cx="22" cy="22" r="24" fill={s.color} fillOpacity="0.07" stroke={s.color} strokeOpacity="0.3" />
+          <StageGlyph i={i} c={s.color} />
+          <line x1="22" y1="46" x2="22" y2="70" stroke={s.color} strokeOpacity="0.35" strokeDasharray="2 3" />
+        </g>
+      ))}
+      <g transform="translate(0 70)">
       {/* 메인 라인 + 루프 */}
       <path d={`M${first} ${y} H${last}`} stroke="#a78bfa" strokeOpacity="0.35" strokeWidth="2" />
       <path d={`M${last} 168 V230 H${first} V176`} fill="none" stroke="#f472b6" strokeOpacity="0.6" strokeWidth="1.8" strokeDasharray="5 6" markerEnd="url(#pm-arrow)">
@@ -102,8 +111,30 @@ export function ProcessMapSvg({ stages }: { stages: { step: string; name: string
         )
       })}
       <text x="380" y="282" textAnchor="middle" fontSize="11.5" fill="#6b7280">통과 기준을 넘지 못하면 다음 단계로 가지 않는다 — 그래서 결과가 ‘서비스 수준’이 된다</text>
+      </g>
     </svg>
   )
+}
+
+/** 프로세스 지도 단계별 44×44 글리프 */
+function StageGlyph({ i, c }: { i: number; c: string }) {
+  const st = { stroke: c, strokeWidth: 2, fill: "none", strokeLinecap: "round" as const, strokeLinejoin: "round" as const }
+  switch (i) {
+    case 0: // 정하기: 과녁
+      return <g><circle cx="22" cy="22" r="12" {...st} /><circle cx="22" cy="22" r="6" {...st} /><circle cx="22" cy="22" r="2" fill={c} /><path d="M22 22 L34 10 m-5 0 h5 v5" {...st} /></g>
+    case 1: // 그리기: 와이어프레임
+      return <g><rect x="10" y="11" width="24" height="22" rx="3" {...st} /><path d="M10 17 H34" {...st} /><rect x="14" y="21" width="7" height="8" fill={c} fillOpacity="0.5" /><path d="M24 22 H30 M24 27 H29" {...st} strokeWidth={1.5} /></g>
+    case 2: // 만들기: 코드
+      return <g><path d="M16 15 L9 22 L16 29 M28 15 L35 22 L28 29 M25 12 L19 32" {...st} /></g>
+    case 3: // 고치기: 버그 + 렌치
+      return <g><ellipse cx="18" cy="24" rx="6" ry="8" {...st} /><path d="M12 20 H9 M12 28 H9 M24 20 H27 M18 16 V13" {...st} strokeWidth={1.5} /><path d="M27 32 L35 24 m0 0 a4 4 0 1 0 -5 -5" {...st} /></g>
+    case 4: // 출시: 로켓
+      return <g><path d="M22 8 q8 8 4 20 h-8 q-4 -12 4 -20z" {...st} /><circle cx="22" cy="18" r="2.5" fill={c} /><path d="M18 28 l-5 5 M26 28 l5 5 M22 30 v6" {...st} /></g>
+    case 5: // 알리기: 세로 숏폼 + 재생
+      return <g><rect x="15" y="8" width="14" height="28" rx="3" {...st} /><path d="M20 17 v10 l8 -5z" fill={c} /><path d="M33 14 q4 8 0 16 M37 11 q6 11 0 22" {...st} strokeWidth={1.5} /></g>
+    default: // 개선: 상승 차트
+      return <g><path d="M9 34 H35 M9 34 V10" {...st} strokeWidth={1.5} /><path d="M12 30 L19 23 L24 26 L33 14 m-5 0 h5 v5" {...st} /></g>
+  }
 }
 
 /** 20초 숏폼 4컷 스토리보드 + 타임라인 */

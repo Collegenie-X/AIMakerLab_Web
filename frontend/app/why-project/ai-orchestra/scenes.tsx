@@ -74,24 +74,35 @@ export function StageScene({ index, color }: { index: number; color: string }) {
   const c = color
   const caption = ["불편 10개 → 문제 1개", "시안 3개 → 1개 선택", "설명 → 코드 → 동작 확인", "피드백 → 분류 → 상위 3개만", "git push → 누구나 여는 주소", "20초 숏폼 → 첫 사용자", "숫자 → 다음 한 수 → 레시피"][index]
   const scenes = [
-    // 0 정하기
+    // 0 정하기 — 불편 메모 여러 장 → 깔때기 → 한 문장 문제 카드
     <g key="0">
-      {[0, 1, 2].map((r) =>
-        [0, 1, 2].map((k) => {
-          const pick = r === 1 && k === 2
-          return (
-            <rect key={`${r}${k}`} x={26 + k * 28} y={30 + r * 28} width="22" height="22" rx="3" fill={pick ? c : "#fde68a"} fillOpacity={pick ? 0.9 : 0.25} stroke={pick ? "#fff" : "none"} transform={`rotate(${(r * 3 + k) % 2 ? 4 : -4} ${37 + k * 28} ${41 + r * 28})`} />
-          )
-        }),
-      )}
-      <path d="M120 34 L176 70 M120 110 L176 76" stroke={c} strokeOpacity="0.5" strokeDasharray="3 4" />
-      {[36, 24, 11].map((r, i) => (
-        <circle key={r} cx="236" cy="73" r={r} fill={i === 2 ? c : "none"} stroke={c} strokeWidth="2" strokeOpacity={0.4 + i * 0.3} />
-      ))}
-      <path d="M296 30 L242 68" stroke="#f5f3ff" strokeWidth="2.5" strokeLinecap="round">
-        <animate attributeName="d" values="M310 20 L296 30;M296 30 L242 68;M296 30 L242 68" keyTimes="0;0.3;1" dur="2.5s" repeatCount="indefinite" />
-      </path>
-      <path d="M296 30 l10 -2 l-3 -8" fill="none" stroke="#f5f3ff" strokeWidth="2" strokeLinecap="round" />
+      <text x="62" y="16" textAnchor="middle" fontSize="9" fontWeight="700" fill="#9ca3af">내 불편 10개</text>
+      {["단어 까먹음", "알림 귀찮", "시간표", "급식 메뉴", "버스 시간", "숙제 마감"].map((t, i) => {
+        const pick = i === 0
+        const x = 14 + (i % 2) * 50
+        const y = 24 + Math.floor(i / 2) * 34
+        return (
+          <g key={t} transform={`rotate(${pick ? 0 : i % 2 ? 4 : -4} ${x + 22} ${y + 14})`}>
+            <rect x={x} y={y} width="44" height="28" rx="3" fill={pick ? c : "#fde68a"} fillOpacity={pick ? 0.95 : 0.22} stroke={pick ? "#fff" : "none"} strokeWidth="1.5" />
+            <text x={x + 22} y={y + 17} textAnchor="middle" fontSize="7.5" fontWeight="700" fill={pick ? BG : "#fde68a"}>{t}</text>
+          </g>
+        )
+      })}
+      {/* 깔때기 */}
+      <path d="M118 30 H162 L148 64 V96 H132 V64 Z" fill={c} fillOpacity="0.12" stroke={c} strokeOpacity="0.7" />
+      <text x="140" y="48" textAnchor="middle" fontSize="8" fontWeight="700" fill={c}>고르기</text>
+      <circle r="3.5" fill={c}>
+        <animateMotion dur="2s" repeatCount="indefinite" path="M140 34 V92 Q150 110 176 100" />
+      </circle>
+      {/* 한 문장 문제 카드 */}
+      <rect x="176" y="42" width="136" height="68" rx="10" fill={BG} stroke={c} strokeWidth="2" />
+      <circle cx="194" cy="58" r="8" fill="none" stroke={c} strokeWidth="1.5" />
+      <circle cx="194" cy="58" r="3" fill={c} />
+      <text x="208" y="62" fontSize="9" fontWeight="800" fill={c}>문제 1개</text>
+      <text x="186" y="82" fontSize="9.5" fontWeight="700" fill="#f9fafb">고2가 외운 단어를</text>
+      <text x="186" y="97" fontSize="9.5" fontWeight="700" fill="#f9fafb">3일이면 잊는다</text>
+      <circle cx="304" cy="44" r="10" fill="#34d399" />
+      <path d="M299 44 l3.5 3.5 l6 -7" fill="none" stroke={BG} strokeWidth="2" strokeLinecap="round" />
     </g>,
     // 1 그리기
     <g key="1">
